@@ -124,6 +124,51 @@ body:not(.reduce) .breath{animation:breathe 8s ease-in-out infinite}
 .sched{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .sched span{border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-weight:800;background:var(--card)}
 .sched span.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,var(--card))}
+
+/* ===== v0.2.0 冒險地圖＋分類 ===== */
+.viewseg{display:flex;gap:6px;background:color-mix(in srgb,var(--brand) 8%,var(--card));border:2px solid var(--line);border-radius:999px;padding:4px;margin:12px 0}
+.viewseg button{flex:1;white-space:nowrap;border:0;background:transparent;border-radius:999px;padding:10px 6px;font-weight:800;color:var(--muted);min-height:52px}
+.viewseg button.on{background:var(--brand);color:#fff}
+.searchrow{display:flex;gap:8px;margin:10px 0}
+.searchrow input{flex:1;min-width:0}
+.chiprow{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.chiprow .lbl{flex:none;font-weight:800;color:var(--brand);align-self:center;font-size:.92rem}
+.fchip{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;min-height:48px}
+.fchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.fchip.soon{opacity:.65}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:.75rem;font-weight:700;background:color-mix(in srgb,var(--brand) 10%,var(--card));color:var(--brand);border-radius:999px;padding:2px 10px}
+.lesson{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px;min-height:72px}
+.lesson .ic{font-size:2rem;flex:none}
+.lesson.done{border-color:var(--gold)}
+.lesson.today{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+.advmap{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#eaf4e4,#fdf6e9 30%,#f7ecd2 60%,#e8f0e6);border:2px solid var(--line)}
+body.dark .advmap{background:linear-gradient(180deg,#1c2b22,#24352a 40%,#2a3424)}
+body.sen-calm .advmap{background:#f3efe4}
+body.dark.sen-calm .advmap{background:#222b25}
+.advmap svg.route{position:absolute;inset:0;width:100%;height:100%}
+.dotstation{position:absolute;transform:translate(-50%,-50%);width:min(44vw,158px);border:3px solid var(--line);background:var(--card);border-radius:16px;padding:8px 8px 9px;text-align:center;box-shadow:0 3px 10px rgba(60,45,10,.12);z-index:2}
+.dotstation .d{font-size:.72rem;color:var(--muted);font-weight:800}
+.dotstation .ic{font-size:1.7rem;line-height:1.15}
+.dotstation .t{font-size:.85rem;font-weight:800;line-height:1.3}
+.dotstation.done{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--card))}
+.dotstation.today{border-color:var(--brand);box-shadow:0 0 0 5px color-mix(in srgb,var(--brand) 35%,transparent)}
+.dotstation .todaybadge{display:inline-block;background:var(--brand2);color:#fff;font-size:.7rem;font-weight:800;border-radius:999px;padding:1px 9px}
+body:not(.reduce) .dotstation.today{animation:todaypulse 2.2s ease-in-out infinite}
+@keyframes todaypulse{0%,100%{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 30%,transparent)}50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--brand) 18%,transparent)}}
+.landmark{position:absolute;transform:translate(-50%,-50%);width:min(76vw,340px);border:2px dashed var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:18px;padding:12px 16px;text-align:center;z-index:2;color:var(--muted)}
+.landmark b{color:var(--brand);font-size:1.02rem}
+.landmark .lic{font-size:1.9rem;display:block}
+.landmark.open{border-style:solid;border-color:var(--brand)}
+.prog{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;background:var(--brand);border-radius:999px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+details.textroute{margin-top:12px}
+details.textroute summary{font-weight:800;color:var(--brand);cursor:pointer;padding:10px 0;min-height:48px}
+body.sen-big .dotstation{width:min(52vw,190px);min-height:110px;font-size:1.1rem}
+body.sen-big .fchip,body.sen-big .viewseg button{min-height:64px;font-size:1.05rem}
+body.sen-big .lesson{min-height:92px}
+@media(min-width:768px){.dotstation{width:180px}.landmark{width:380px}}
 </style>
 </head>
 <body>
@@ -143,10 +188,14 @@ body:not(.reduce) .breath{animation:breathe 8s ease-in-out infinite}
 "use strict";
 /* ============ i18n UI (繁/简/EN) ; day content 繁/EN, 简介面+繁內容誠實標示 ============ */
 const UI={
-zh:{today:"今日旅程",map:"365 地圖",cards:"收集冊",parent:"家長／老師",settings:"設定",start:"開始今日旅程",cont:"繼續旅程",day:"第 {n} 日",points:"分",doneDays:"已完成 {n} / 365 日",grace:"恩典補讀：漏咗日子唔緊要，唔扣分、唔清零，慢慢補返就得。",levels:"揀你嘅程度（隨時可切換，進度保留）",lv1:"小小探險家",lv1a:"約 6–8 歲／SEN 友善・每日 5–8 分鐘",lv1d:"4 格漫畫、金句一句、圖卡任務，聽故事走完整本聖經主線。",lv2:"兒童漫畫版",lv2a:"約 9–12 歲・每日 10–12 分鐘",lv2d:"8 格分鏡、重點經文、金句填空、理解任務，覆蓋 66 卷每一卷。",lv3:"青少年完整版",lv3a:"約 13–17 歲・每日 15–20 分鐘",lv3d:"逐章讀完整本（每日約 3–4 章）、背景卡、查經問題、靈修筆記。",mapTitle:"365 日地圖",mapSub:"首 30 日（創世記）已開放；第 31–365 日製作中，唔扮有內容。",soon:"製作中",regions:"全年 12 個地區",books:"66 卷覆蓋計劃",planTitle:"一年點讀完？",planBody:"青少年版逐章讀完整本聖經 1,189 章，每日約 3–4 章（舊約＋新約／詩篇混合）；兒童版每日重點段落覆蓋 66 卷每一卷同主要人物事件；小小探險家以故事主線走完整本。",steps:["漫畫","經文","金句","任務","反思","靈修","結算"],comic:"動態漫畫",comicNote:"原創分格插圖＋字幕播放（唔係真人配音影片）；減少動畫模式會靜態顯示。",play:"▶ 播放",pause:"⏸ 暫停",prev:"上一格",next:"下一格",panel:"第 {n} 格",paraphraseTag:"意譯對白（唔係經文原話）",scripture:"今日經文",guide:"廣東話意譯導讀（意譯，唔係譯本原文）",listen:"🔊 朗讀",verse:"每日金句",verseSrc:"金句短引，出處見下；現代譯本未授權，唔嵌入全文。",fill:"金句填空：揀啱缺少嘅詞",quiz:"今日任務",quizKids:"撳啱答案",right:"答啱啦，好叻！🎉",wrong:"唔緊要，俾個提示你再試下，唔扣分。",reflect:"每日反思",reflectPh:"寫低你嘅想法（只存喺呢部裝置）…",skip:"跳過（唔扣分）",devotion:"每日靈修",prayer:"短禱告",quiet:"安靜一陣",quietBtn:"開始安靜 30 秒",action:"今日小行動",finish:"完成今日旅程",result:"今日完成！",earned:"得到 {n} 分",total:"總分 {n}",unlock:"解鎖收集卡",nextDay:"去下一日",backHome:"返主頁",parentTitle:"家長／主日學老師模式",completion:"完成率",verseMastery:"金句掌握（填空答啱次數）",worksheet:"列印每週學習單",profile:"學童檔案",addProfile:"新增檔案",profileName:"檔案名稱",settingsTitle:"設定",fontSize:"字體大小",normal:"一般",big:"大",xbig:"特大",contrast:"高對比",dark:"深色模式",reduce:"減少動畫／低刺激",advMode:"進階模式（查經工具＋日程總覽）",advTitle:"進階：日程總覽",searchPh:"搜尋日子／標題／經文…",cnNote:"簡體中文：介面已簡體，首 30 日內容暫以繁體顯示，簡體內容排下一批，唔扮三語齊全。",noAds:"永不賣廣告・進度只存裝置・唔收集兒童個人資料",bgCard:"背景卡",think:"查經思考",reading:"今日閱讀範圍",keyPeople:"人物",keyPlace:"地點",week:"第 {n} 週學習單",nameLine:"姓名：__________　日期：__________",reflectLine:"反思：________________________________________",verseLine:"金句：",graceBadge:"恩典日",streak:"連續 {n} 日",cardsTitle:"人物／地點收集冊",locked:"未解鎖",reset:"重設進度",resetAsk:"確定重設呢個檔案嘅進度？",yes:"確定",cancel:"取消",back:"返回",stepNext:"下一步",stepBack:"上一步",version:"v0.1.0 首 30 日原型"},
-cn:{today:"今日旅程",map:"365 地图",cards:"收集册",parent:"家长／老师",settings:"设定",start:"开始今日旅程",cont:"继续旅程",day:"第 {n} 日",points:"分",doneDays:"已完成 {n} / 365 日",grace:"恩典补读：漏了日子不要紧，不扣分、不清零，慢慢补回就好。",levels:"选择程度（随时可切换，进度保留）",lv1:"小小探险家",lv1a:"约 6–8 岁／SEN 友善・每日 5–8 分钟",lv1d:"4 格漫画、金句一句、图卡任务，听故事走完整本圣经主线。",lv2:"儿童漫画版",lv2a:"约 9–12 岁・每日 10–12 分钟",lv2d:"8 格分镜、重点经文、金句填空、理解任务，覆盖 66 卷每一卷。",lv3:"青少年完整版",lv3a:"约 13–17 岁・每日 15–20 分钟",lv3d:"逐章读完整本（每日约 3–4 章）、背景卡、查经问题、灵修笔记。",mapTitle:"365 日地图",mapSub:"首 30 日（创世记）已开放；第 31–365 日制作中，不假装有内容。",soon:"制作中",regions:"全年 12 个地区",books:"66 卷覆盖计划",planTitle:"一年怎样读完？",planBody:"青少年版逐章读完整本圣经 1,189 章，每日约 3–4 章；儿童版每日重点段落覆盖 66 卷；小小探险家以故事主线走完整本。",steps:["漫画","经文","金句","任务","反思","灵修","结算"],comic:"动态漫画",comicNote:"原创分格插图＋字幕播放；减少动画模式会静态显示。",play:"▶ 播放",pause:"⏸ 暂停",prev:"上一格",next:"下一格",panel:"第 {n} 格",paraphraseTag:"意译对白（不是经文原话）",scripture:"今日经文",guide:"意译导读（意译，不是译本原文）",listen:"🔊 朗读",verse:"每日金句",verseSrc:"金句短引，出处见下；现代译本未授权，不嵌入全文。",fill:"金句填空：选对缺少的词",quiz:"今日任务",quizKids:"点选正确答案",right:"答对了，很棒！🎉",wrong:"不要紧，给你提示再试，不扣分。",reflect:"每日反思",reflectPh:"写下你的想法（只存在这部装置）…",skip:"跳过（不扣分）",devotion:"每日灵修",prayer:"短祷告",quiet:"安静一会儿",quietBtn:"开始安静 30 秒",action:"今日小行动",finish:"完成今日旅程",result:"今日完成！",earned:"得到 {n} 分",total:"总分 {n}",unlock:"解锁收集卡",nextDay:"去下一日",backHome:"回主页",parentTitle:"家长／主日学老师模式",completion:"完成率",verseMastery:"金句掌握（填空答对次数）",worksheet:"打印每周学习单",profile:"学童档案",addProfile:"新增档案",profileName:"档案名称",settingsTitle:"设定",fontSize:"字体大小",normal:"一般",big:"大",xbig:"特大",contrast:"高对比",dark:"深色模式",reduce:"减少动画／低刺激",advMode:"进阶模式（查经工具＋日程总览）",advTitle:"进阶：日程总览",searchPh:"搜寻日子／标题／经文…",cnNote:"简体中文：介面已简体，首 30 日内容暂以繁体显示，简体内容排下一批，不假装三语齐全。",noAds:"永不卖广告・进度只存装置・不收集儿童个人资料",bgCard:"背景卡",think:"查经思考",reading:"今日阅读范围",keyPeople:"人物",keyPlace:"地点",week:"第 {n} 周学习单",nameLine:"姓名：__________　日期：__________",reflectLine:"反思：________________________________________",verseLine:"金句：",graceBadge:"恩典日",streak:"连续 {n} 日",cardsTitle:"人物／地点收集册",locked:"未解锁",reset:"重设进度",resetAsk:"确定重设这个档案的进度？",yes:"确定",cancel:"取消",back:"返回",stepNext:"下一步",stepBack:"上一步",version:"v0.1.0 首 30 日原型"},
-en:{today:"Today",map:"365 Map",cards:"Cards",parent:"Parents",settings:"Settings",start:"Start today's journey",cont:"Continue journey",day:"Day {n}",points:"pts",doneDays:"{n} / 365 days done",grace:"Grace catch-up: missed days are okay — no points lost, never reset to zero. Just pick up again.",levels:"Choose your level (switch anytime, progress kept)",lv1:"Little Explorer",lv1a:"Ages ~6–8 / SEN-friendly · 5–8 min/day",lv1d:"4-panel comic, one verse, picture tasks — the whole Bible story line.",lv2:"Kids Comic Edition",lv2a:"Ages ~9–12 · 10–12 min/day",lv2d:"8 panels, key passages, verse fill-in, thinking tasks — all 66 books.",lv3:"Youth Full Edition",lv3a:"Ages ~13–17 · 15–20 min/day",lv3d:"Read every chapter (about 3–4 a day), background cards, study questions, journal.",mapTitle:"365-Day Map",mapSub:"First 30 days (Genesis) are open; Days 31–365 are in production — we won't pretend they exist.",soon:"In production",regions:"12 regions of the year",books:"66-book coverage plan",planTitle:"How to finish in a year?",planBody:"Youth read all 1,189 chapters, about 3–4 a day (Old + New Testament / Psalms mixed). Kids cover every one of the 66 books with key passages. Little Explorers follow the main story line through the whole Bible.",steps:["Comic","Scripture","Verse","Task","Reflect","Devotion","Done"],comic:"Motion comic",comicNote:"Original panel art with subtitles (not a voiced video); reduced-motion shows static panels.",play:"▶ Play",pause:"⏸ Pause",prev:"Previous panel",next:"Next panel",panel:"Panel {n}",paraphraseTag:"Paraphrased dialogue (not the exact words of Scripture)",scripture:"Today's Scripture",guide:"Plain-language guide (paraphrase, not a Bible translation)",listen:"🔊 Listen",verse:"Verse of the Day",verseSrc:"Short quotation with reference below; modern translations are not embedded without a licence.",fill:"Fill in the missing word",quiz:"Today's task",quizKids:"Tap the right answer",right:"That's right — well done! 🎉",wrong:"It's okay — here's a hint, try again. No points lost.",reflect:"Daily reflection",reflectPh:"Write your thoughts (stored only on this device)…",skip:"Skip (no points lost)",devotion:"Daily devotion",prayer:"Short prayer",quiet:"Be still",quietBtn:"Start 30 quiet seconds",action:"Today's small action",finish:"Finish today's journey",result:"Day complete!",earned:"You earned {n} points",total:"Total {n} points",unlock:"Card unlocked",nextDay:"Next day",backHome:"Back home",parentTitle:"Parent / Sunday-school teacher mode",completion:"Completion",verseMastery:"Verse mastery (fill-in correct)",worksheet:"Print weekly worksheet",profile:"Child profile",addProfile:"Add profile",profileName:"Profile name",settingsTitle:"Settings",fontSize:"Font size",normal:"Normal",big:"Large",xbig:"Extra large",contrast:"High contrast",dark:"Dark mode",reduce:"Reduce motion / low stimulation",advMode:"Advanced mode (study tools + schedule)",advTitle:"Advanced: schedule overview",searchPh:"Search day / title / passage…",cnNote:"Simplified Chinese: interface is simplified; first-30-days content is shown in Traditional for now, Simplified content comes in a later batch.",noAds:"Never any ads · progress stays on device · no child personal data collected",bgCard:"Background card",think:"Study thinking",reading:"Today's reading",keyPeople:"People",keyPlace:"Place",week:"Week {n} worksheet",nameLine:"Name: __________  Date: __________",reflectLine:"Reflection: ________________________________________",verseLine:"Verse: ",graceBadge:"Grace day",streak:"{n}-day streak",cardsTitle:"People & places collection",locked:"Locked",reset:"Reset progress",resetAsk:"Reset this profile's progress?",yes:"Yes",cancel:"Cancel",back:"Back",stepNext:"Next step",stepBack:"Previous step",version:"v0.1.0 First-30-days prototype"}};
+zh:{today:"今日旅程",map:"365 地圖",cards:"收集冊",parent:"家長／老師",settings:"設定",start:"開始今日旅程",cont:"繼續旅程",day:"第 {n} 日",points:"分",doneDays:"已完成 {n} / 365 日",grace:"恩典補讀：漏咗日子唔緊要，唔扣分、唔清零，慢慢補返就得。",levels:"揀你嘅程度（隨時可切換，進度保留）",lv1:"小小探險家",lv1a:"約 6–8 歲／SEN 友善・每日 5–8 分鐘",lv1d:"4 格漫畫、金句一句、圖卡任務，聽故事走完整本聖經主線。",lv2:"兒童漫畫版",lv2a:"約 9–12 歲・每日 10–12 分鐘",lv2d:"8 格分鏡、重點經文、金句填空、理解任務，覆蓋 66 卷每一卷。",lv3:"青少年完整版",lv3a:"約 13–17 歲・每日 15–20 分鐘",lv3d:"逐章讀完整本（每日約 3–4 章）、背景卡、查經問題、靈修筆記。",mapTitle:"365 日地圖",mapSub:"首 30 日（創世記）已開放；第 31–365 日製作中，唔扮有內容。",soon:"製作中",regions:"全年 12 個地區",books:"66 卷覆蓋計劃",planTitle:"一年點讀完？",planBody:"青少年版逐章讀完整本聖經 1,189 章，每日約 3–4 章（舊約＋新約／詩篇混合）；兒童版每日重點段落覆蓋 66 卷每一卷同主要人物事件；小小探險家以故事主線走完整本。",steps:["漫畫","經文","金句","任務","反思","靈修","結算"],comic:"動態漫畫",comicNote:"原創分格插圖＋字幕播放（唔係真人配音影片）；減少動畫模式會靜態顯示。",play:"▶ 播放",pause:"⏸ 暫停",prev:"上一格",next:"下一格",panel:"第 {n} 格",paraphraseTag:"意譯對白（唔係經文原話）",scripture:"今日經文",guide:"廣東話意譯導讀（意譯，唔係譯本原文）",listen:"🔊 朗讀",verse:"每日金句",verseSrc:"金句短引，出處見下；現代譯本未授權，唔嵌入全文。",fill:"金句填空：揀啱缺少嘅詞",quiz:"今日任務",quizKids:"撳啱答案",right:"答啱啦，好叻！🎉",wrong:"唔緊要，俾個提示你再試下，唔扣分。",reflect:"每日反思",reflectPh:"寫低你嘅想法（只存喺呢部裝置）…",skip:"跳過（唔扣分）",devotion:"每日靈修",prayer:"短禱告",quiet:"安靜一陣",quietBtn:"開始安靜 30 秒",action:"今日小行動",finish:"完成今日旅程",result:"今日完成！",earned:"得到 {n} 分",total:"總分 {n}",unlock:"解鎖收集卡",nextDay:"去下一日",backHome:"返主頁",parentTitle:"家長／主日學老師模式",completion:"完成率",verseMastery:"金句掌握（填空答啱次數）",worksheet:"列印每週學習單",profile:"學童檔案",addProfile:"新增檔案",profileName:"檔案名稱",settingsTitle:"設定",fontSize:"字體大小",normal:"一般",big:"大",xbig:"特大",contrast:"高對比",dark:"深色模式",reduce:"減少動畫／低刺激",advMode:"進階模式（查經工具＋日程總覽）",advTitle:"進階：日程總覽",searchPh:"搜尋日子／標題／經文…",cnNote:"簡體中文：介面已簡體，首 30 日內容暫以繁體顯示，簡體內容排下一批，唔扮三語齊全。",noAds:"永不賣廣告・進度只存裝置・唔收集兒童個人資料",bgCard:"背景卡",think:"查經思考",reading:"今日閱讀範圍",keyPeople:"人物",keyPlace:"地點",week:"第 {n} 週學習單",nameLine:"姓名：__________　日期：__________",reflectLine:"反思：________________________________________",verseLine:"金句：",graceBadge:"恩典日",streak:"連續 {n} 日",cardsTitle:"人物／地點收集冊",locked:"未解鎖",reset:"重設進度",resetAsk:"確定重設呢個檔案嘅進度？",yes:"確定",cancel:"取消",back:"返回",stepNext:"下一步",stepBack:"上一步",version:"v0.2.0 冒險地圖與分類・首 30 日"},
+cn:{today:"今日旅程",map:"365 地图",cards:"收集册",parent:"家长／老师",settings:"设定",start:"开始今日旅程",cont:"继续旅程",day:"第 {n} 日",points:"分",doneDays:"已完成 {n} / 365 日",grace:"恩典补读：漏了日子不要紧，不扣分、不清零，慢慢补回就好。",levels:"选择程度（随时可切换，进度保留）",lv1:"小小探险家",lv1a:"约 6–8 岁／SEN 友善・每日 5–8 分钟",lv1d:"4 格漫画、金句一句、图卡任务，听故事走完整本圣经主线。",lv2:"儿童漫画版",lv2a:"约 9–12 岁・每日 10–12 分钟",lv2d:"8 格分镜、重点经文、金句填空、理解任务，覆盖 66 卷每一卷。",lv3:"青少年完整版",lv3a:"约 13–17 岁・每日 15–20 分钟",lv3d:"逐章读完整本（每日约 3–4 章）、背景卡、查经问题、灵修笔记。",mapTitle:"365 日地图",mapSub:"首 30 日（创世记）已开放；第 31–365 日制作中，不假装有内容。",soon:"制作中",regions:"全年 12 个地区",books:"66 卷覆盖计划",planTitle:"一年怎样读完？",planBody:"青少年版逐章读完整本圣经 1,189 章，每日约 3–4 章；儿童版每日重点段落覆盖 66 卷；小小探险家以故事主线走完整本。",steps:["漫画","经文","金句","任务","反思","灵修","结算"],comic:"动态漫画",comicNote:"原创分格插图＋字幕播放；减少动画模式会静态显示。",play:"▶ 播放",pause:"⏸ 暂停",prev:"上一格",next:"下一格",panel:"第 {n} 格",paraphraseTag:"意译对白（不是经文原话）",scripture:"今日经文",guide:"意译导读（意译，不是译本原文）",listen:"🔊 朗读",verse:"每日金句",verseSrc:"金句短引，出处见下；现代译本未授权，不嵌入全文。",fill:"金句填空：选对缺少的词",quiz:"今日任务",quizKids:"点选正确答案",right:"答对了，很棒！🎉",wrong:"不要紧，给你提示再试，不扣分。",reflect:"每日反思",reflectPh:"写下你的想法（只存在这部装置）…",skip:"跳过（不扣分）",devotion:"每日灵修",prayer:"短祷告",quiet:"安静一会儿",quietBtn:"开始安静 30 秒",action:"今日小行动",finish:"完成今日旅程",result:"今日完成！",earned:"得到 {n} 分",total:"总分 {n}",unlock:"解锁收集卡",nextDay:"去下一日",backHome:"回主页",parentTitle:"家长／主日学老师模式",completion:"完成率",verseMastery:"金句掌握（填空答对次数）",worksheet:"打印每周学习单",profile:"学童档案",addProfile:"新增档案",profileName:"档案名称",settingsTitle:"设定",fontSize:"字体大小",normal:"一般",big:"大",xbig:"特大",contrast:"高对比",dark:"深色模式",reduce:"减少动画／低刺激",advMode:"进阶模式（查经工具＋日程总览）",advTitle:"进阶：日程总览",searchPh:"搜寻日子／标题／经文…",cnNote:"简体中文：介面已简体，首 30 日内容暂以繁体显示，简体内容排下一批，不假装三语齐全。",noAds:"永不卖广告・进度只存装置・不收集儿童个人资料",bgCard:"背景卡",think:"查经思考",reading:"今日阅读范围",keyPeople:"人物",keyPlace:"地点",week:"第 {n} 周学习单",nameLine:"姓名：__________　日期：__________",reflectLine:"反思：________________________________________",verseLine:"金句：",graceBadge:"恩典日",streak:"连续 {n} 日",cardsTitle:"人物／地点收集册",locked:"未解锁",reset:"重设进度",resetAsk:"确定重设这个档案的进度？",yes:"确定",cancel:"取消",back:"返回",stepNext:"下一步",stepBack:"上一步",version:"v0.2.0 冒險地圖與分類・首 30 日"},
+en:{today:"Today",map:"365 Map",cards:"Cards",parent:"Parents",settings:"Settings",start:"Start today's journey",cont:"Continue journey",day:"Day {n}",points:"pts",doneDays:"{n} / 365 days done",grace:"Grace catch-up: missed days are okay — no points lost, never reset to zero. Just pick up again.",levels:"Choose your level (switch anytime, progress kept)",lv1:"Little Explorer",lv1a:"Ages ~6–8 / SEN-friendly · 5–8 min/day",lv1d:"4-panel comic, one verse, picture tasks — the whole Bible story line.",lv2:"Kids Comic Edition",lv2a:"Ages ~9–12 · 10–12 min/day",lv2d:"8 panels, key passages, verse fill-in, thinking tasks — all 66 books.",lv3:"Youth Full Edition",lv3a:"Ages ~13–17 · 15–20 min/day",lv3d:"Read every chapter (about 3–4 a day), background cards, study questions, journal.",mapTitle:"365-Day Map",mapSub:"First 30 days (Genesis) are open; Days 31–365 are in production — we won't pretend they exist.",soon:"In production",regions:"12 regions of the year",books:"66-book coverage plan",planTitle:"How to finish in a year?",planBody:"Youth read all 1,189 chapters, about 3–4 a day (Old + New Testament / Psalms mixed). Kids cover every one of the 66 books with key passages. Little Explorers follow the main story line through the whole Bible.",steps:["Comic","Scripture","Verse","Task","Reflect","Devotion","Done"],comic:"Motion comic",comicNote:"Original panel art with subtitles (not a voiced video); reduced-motion shows static panels.",play:"▶ Play",pause:"⏸ Pause",prev:"Previous panel",next:"Next panel",panel:"Panel {n}",paraphraseTag:"Paraphrased dialogue (not the exact words of Scripture)",scripture:"Today's Scripture",guide:"Plain-language guide (paraphrase, not a Bible translation)",listen:"🔊 Listen",verse:"Verse of the Day",verseSrc:"Short quotation with reference below; modern translations are not embedded without a licence.",fill:"Fill in the missing word",quiz:"Today's task",quizKids:"Tap the right answer",right:"That's right — well done! 🎉",wrong:"It's okay — here's a hint, try again. No points lost.",reflect:"Daily reflection",reflectPh:"Write your thoughts (stored only on this device)…",skip:"Skip (no points lost)",devotion:"Daily devotion",prayer:"Short prayer",quiet:"Be still",quietBtn:"Start 30 quiet seconds",action:"Today's small action",finish:"Finish today's journey",result:"Day complete!",earned:"You earned {n} points",total:"Total {n} points",unlock:"Card unlocked",nextDay:"Next day",backHome:"Back home",parentTitle:"Parent / Sunday-school teacher mode",completion:"Completion",verseMastery:"Verse mastery (fill-in correct)",worksheet:"Print weekly worksheet",profile:"Child profile",addProfile:"Add profile",profileName:"Profile name",settingsTitle:"Settings",fontSize:"Font size",normal:"Normal",big:"Large",xbig:"Extra large",contrast:"High contrast",dark:"Dark mode",reduce:"Reduce motion / low stimulation",advMode:"Advanced mode (study tools + schedule)",advTitle:"Advanced: schedule overview",searchPh:"Search day / title / passage…",cnNote:"Simplified Chinese: interface is simplified; first-30-days content is shown in Traditional for now, Simplified content comes in a later batch.",noAds:"Never any ads · progress stays on device · no child personal data collected",bgCard:"Background card",think:"Study thinking",reading:"Today's reading",keyPeople:"People",keyPlace:"Place",week:"Week {n} worksheet",nameLine:"Name: __________  Date: __________",reflectLine:"Reflection: ________________________________________",verseLine:"Verse: ",graceBadge:"Grace day",streak:"{n}-day streak",cardsTitle:"People & places collection",locked:"Locked",reset:"Reset progress",resetAsk:"Reset this profile's progress?",yes:"Yes",cancel:"Cancel",back:"Back",stepNext:"Next step",stepBack:"Previous step",version:"v0.2.0 Adventure map & categories · First 30 days"}};
 /* ===== 首30日內容：創世記主線。每格對白為意譯；金句短引標出處 ===== */
+
+Object.assign(UI.zh,{viewMap:"🗺️ 冒險地圖",viewCat:"🏷️ 分類",viewGrid:"▦ 卡片格",searchDay:"搜尋日數／標題／人物／書卷…（中英都得）",all:"全部",ot:"舊約",nt:"新約",byTestament:"約別",byRegion:"地區",byBook:"書卷",byTheme:"主題",byPerson:"人物",byStatus:"狀態",stDone:"已完成",stTodo:"未完成",stSoon:"製作中",todayStation:"今日站點",textRoute:"文字版路線清單（螢幕閱讀器）",regionDays:"第 {a}–{b} 日",regionProg:"完成 {n}/{m}",noResult:"搵唔到符合嘅課程，試下清除篩選。",clearFilter:"清除篩選",futureNote:"呢個分類嘅內容製作中，將分批開放，唔扮有內容。",results:"{n} 課"});
+Object.assign(UI.cn,{viewMap:"🗺️ 冒险地图",viewCat:"🏷️ 分类",viewGrid:"▦ 卡片格",searchDay:"搜寻日数／标题／人物／书卷…（中英都可）",all:"全部",ot:"旧约",nt:"新约",byTestament:"约别",byRegion:"地区",byBook:"书卷",byTheme:"主题",byPerson:"人物",byStatus:"状态",stDone:"已完成",stTodo:"未完成",stSoon:"制作中",todayStation:"今日站点",textRoute:"文字版路线清单（屏幕阅读器）",regionDays:"第 {a}–{b} 日",regionProg:"完成 {n}/{m}",noResult:"找不到符合的课程，试试清除筛选。",clearFilter:"清除筛选",futureNote:"这个分类的内容制作中，将分批开放，不假装有内容。",results:"{n} 课"});
+Object.assign(UI.en,{viewMap:"🗺️ Adventure Map",viewCat:"🏷️ Categories",viewGrid:"▦ Card Grid",searchDay:"Search day / title / person / book… (Chinese or English)",all:"All",ot:"Old Testament",nt:"New Testament",byTestament:"Testament",byRegion:"Region",byBook:"Book",byTheme:"Theme",byPerson:"Person",byStatus:"Status",stDone:"Done",stTodo:"Not done",stSoon:"In production",todayStation:"Today's stop",textRoute:"Text route list (screen reader)",regionDays:"Days {a}–{b}",regionProg:"{n}/{m} done",noResult:"No lessons match — try clearing the filters.",clearFilter:"Clear filters",futureNote:"Content in this category is in production and will open in batches — we won't pretend it exists.",results:"{n} lessons"});
 const DAYS=[
 {t:["神創造世界","God Creates the World"],r:["創世記 1","Genesis 1"],yr:["創世記 1–2 章＋詩篇 19 篇","Genesis 1–2 + Psalm 19"],vr:"創世記 1:1 / Genesis 1:1",v:["起初，神創造天地。","In the beginning, God created the heavens and the earth."],hue:205,icon:"🌍",ch:["造物主","the Creator"],pl:["新世界","the new world"],p:[["起初一片黑暗，神的靈運行在水面上。","At first it was dark, and God's Spirit hovered over the waters."],["神說：要有光！光就出現了。","God said, 'Let there be light!' And there was light."],["天空、海洋、陸地、植物，一樣一樣出現。","Sky, seas, land and plants appeared one by one."],["太陽、月亮、星星、動物，最後神照自己的形像造人。","Sun, moon, stars, animals — then God made people in His own image."]],q:[["神第一日造了甚麼？","What did God make on the first day?"],[["光","Light"],["大船","A big ship"],["高樓","Tall buildings"]],0],rf:["神看一切所造的都甚好。你覺得自己身上哪一樣「甚好」？","God saw all He made was very good. What is 'very good' about you?"],pr:["多謝神創造美麗的世界，也創造了我。","Thank You, God, for making this beautiful world and for making me."],act:["今日照顧一棵植物或一隻小動物。","Care for a plant or a small animal today."],bg:["創世記 1 用整齊的「七日」結構，強調世界是神有秩序的創造，人是神的形像、受託管理大地。","Genesis 1 uses a tidy seven-day pattern: creation is ordered, and people, made in God's image, are trusted to care for the earth."],th:["「管理大地」和今日環保有甚麼關係？","How does 'ruling the earth' relate to caring for the environment today?"]},
 {t:["伊甸園的家","Home in the Garden of Eden"],r:["創世記 2","Genesis 2"],yr:["創世記 2–3 章＋詩篇 8 篇","Genesis 2–3 + Psalm 8"],vr:"創世記 2:15 / Genesis 2:15",v:["神將人安置在伊甸園，使他修理看守。","God put the man in the Garden of Eden to work it and take care of it."],hue:130,icon:"🌳",ch:["亞當與夏娃","Adam and Eve"],pl:["伊甸園","the Garden of Eden"],p:[["神用塵土造人，又吹入生命的氣息。","God formed the man from dust and breathed life into him."],["神預備了一個美麗的園子，叫伊甸園。","God prepared a beautiful garden called Eden."],["亞當為動物起名，卻找不到合適的伴侶。","Adam named the animals but found no suitable helper."],["神造了夏娃，兩個人成為一家人。","God made Eve, and the two became a family."]],q:[["亞當在伊甸園的工作是甚麼？","What was Adam's job in Eden?"],[["修理看守園子","To care for the garden"],["起高樓","To build towers"],["捉魚賣錢","To sell fish"]],0],rf:["神給你一個「家」和家人。你想怎樣照顧他們？","God gave you a home and family. How can you care for them?"],pr:["多謝神給我家和家人，求祢幫助我愛他們。","Thank You for my home and family; help me love them well."],act:["今日幫家人做一件小事。","Do one small helpful thing for your family today."],bg:["創世記 2 是近鏡頭重述創造：人由塵土而來、靠神的氣息而活，工作與婚姻都是神的禮物。","Genesis 2 zooms in: humans come from dust, live by God's breath, and work and marriage are His gifts."],th:["為甚麼「獨居不好」？友誼和群體對你有甚麼重要？","Why is 'not good to be alone'? Why do friendship and community matter?"]},
@@ -185,6 +234,19 @@ DAYS.push(
 );
 /* ===== 全年架構 ===== */
 const REGIONS=[["伊甸園與方舟","Eden & the Ark","創世記"],["應許之地","The Promised Land","出埃及記–申命記"],["征服與士師","Conquest & Judges","約書亞記–路得記"],["列王時代","Kings","撒母耳記–列王紀"],["詩歌智慧","Songs & Wisdom","詩篇–雅歌"],["先知呼聲","The Prophets","以賽亞書–瑪拉基書"],["伯利恆與加利利","Bethlehem & Galilee","馬太福音–約翰福音"],["教會誕生","The Church Is Born","使徒行傳"],["宣教之旅","Missionary Journeys","羅馬書–腓利門書"],["信心生活","Living by Faith","希伯來書–猶大書"],["新天新地","New Heaven & Earth","啟示錄"],["全年重溫與慶典","Review & Celebration","全卷重溫"]];
+
+/* ===== v0.2.0 分類架構（地區/主題/人物；31–365 日預先定好，標示製作中） ===== */
+const REGION_META=[
+{icon:"🌳",a:1,b:30,test:"ot"},{icon:"🌊",a:31,b:60,test:"ot"},{icon:"🏰",a:61,b:90,test:"ot"},
+{icon:"👑",a:91,b:120,test:"ot"},{icon:"🎵",a:121,b:150,test:"ot"},{icon:"📣",a:151,b:180,test:"ot"},
+{icon:"⭐",a:181,b:210,test:"nt"},{icon:"⛪",a:211,b:240,test:"nt"},{icon:"🧭",a:241,b:270,test:"nt"},
+{icon:"💛",a:271,b:300,test:"nt"},{icon:"🌈",a:301,b:330,test:"nt"},{icon:"🎉",a:331,b:365,test:"both"}];
+const THEMES=[["creation","創造","Creation"],["faith","信心","Faith"],["courage","勇氣","Courage"],["prayer","禱告","Prayer"],["jesus","耶穌生平","Life of Jesus"],["forgive","寬恕","Forgiveness"],["promise","應許","Promise"],["family","家庭","Family"],["obey","順服","Obedience"],["wisdom","智慧","Wisdom"]];
+const DAY_THEMES=[["creation"],["creation","family"],["obey","faith"],["family","obey"],["faith","obey","courage"],["faith","promise"],["promise","faith"],["wisdom","obey"],["faith","obey","promise"],["faith","family","wisdom"],["faith","promise","prayer"],["promise","faith","family"],["prayer","faith","family"],["courage","faith"],["promise","family","prayer"],["faith","obey","courage"],["prayer","family","faith"],["family","promise"],["faith","courage","wisdom"],["family","forgive"],["promise","faith","prayer"],["family","faith"],["prayer","courage","faith"],["forgive","family","courage"],["faith","family","prayer"],["courage","faith","family"],["courage","obey","wisdom"],["wisdom","faith","courage"],["forgive","family"],["forgive","promise","family"]];
+const PEOPLE=[["亞當","Adam"],["夏娃","Eve"],["該隱","Cain"],["亞伯","Abel"],["挪亞","Noah"],["亞伯拉罕","Abraham","亞伯蘭","Abram"],["羅得","Lot"],["撒拉","Sarah"],["以撒","Isaac"],["利百加","Rebekah"],["雅各","Jacob"],["以掃","Esau"],["約瑟","Joseph"],["耶穌","Jesus"]];
+function regionOf(day){return Math.min(11,Math.floor((day-1)/30))}
+function themeName(id){const th=THEMES.find(x=>x[0]===id);return th?(S.lang==="en"?th[2]:th[1]):id}
+function dayTags(i){const d=DAYS[i];return `<div class="tagrow"><span class="tag">${REGION_META[0].icon} ${S.lang==="en"?REGIONS[0][1]:REGIONS[0][0]}</span><span class="tag">📖 ${S.lang==="en"?"Genesis":"創世記"}</span>${DAY_THEMES[i].map(id=>`<span class="tag">${themeName(id)}</span>`).join("")}<span class="tag">👤 ${esc(L(d.ch))}</span></div>`}
 const BOOKS="創世記 出埃及記 利未記 民數記 申命記 約書亞記 士師記 路得記 撒母耳記上 撒母耳記下 列王紀上 列王紀下 歷代志上 歷代志下 以斯拉記 尼希米記 以斯帖記 約伯記 詩篇 箴言 傳道書 雅歌 以賽亞書 耶利米書 耶利米哀歌 以西結書 但以理書 何西阿書 約珥書 阿摩司書 俄巴底亞書 約拿書 彌迦書 那鴻書 哈巴谷書 西番雅書 哈該書 撒迦利亞書 瑪拉基書 馬太福音 馬可福音 路加福音 約翰福音 使徒行傳 羅馬書 哥林多前書 哥林多後書 加拉太書 以弗所書 腓立比書 歌羅西書 帖撒羅尼迦前書 帖撒羅尼迦後書 提摩太前書 提摩太後書 提多書 腓利門書 希伯來書 雅各書 彼得前書 彼得後書 約翰一書 約翰二書 約翰三書 猶大書 啟示錄".split(" ");
 const BOOKS_EN=["Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges", "Ruth", "1 Samuel", "2 Samuel", "1 Kings", "2 Kings", "1 Chronicles", "2 Chronicles", "Ezra", "Nehemiah", "Esther", "Job", "Psalms", "Proverbs", "Ecclesiastes", "Song of Songs", "Isaiah", "Jeremiah", "Lamentations", "Ezekiel", "Daniel", "Hosea", "Joel", "Amos", "Obadiah", "Jonah", "Micah", "Nahum", "Habakkuk", "Zephaniah", "Haggai", "Zechariah", "Malachi", "Matthew", "Mark", "Luke", "John", "Acts", "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians", "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter", "1 John", "2 John", "3 John", "Jude", "Revelation"];
 /* SEN 版本（功能需要，可組合，唔填診斷） */
@@ -202,6 +264,8 @@ const $=s=>document.querySelector(s);
 const KEY="byq-v1";
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.profiles)S={lang:"zh",cur:0,settings:{font:"normal",contrast:false,dark:false,reduce:false,adv:false},profiles:[{name:"探險家 1",level:2,sen:[],points:0,done:{},verseOk:0,reflections:{},cards:[],lastDate:"",streak:0,stepSave:null}]};
+let F={test:"all",region:-1,book:-1,theme:"",person:"",status:"all",q:""};
+if(S.settings&&!S.settings.mapView)S.settings.mapView="map";
 let view="home",dayIdx=null,step=0,panel=0,playTimer=null,quizPick=null,fillPick=null,mood="",quietLeft=0,quietTimer=null,stepTimerOn=false,stepSecs=0,stepInt=null,searchQ="",weekSel=1,earnedNow=0;
 const P=()=>S.profiles[S.cur];
 const t=k=>UI[S.lang][k]||UI.zh[k]||k;
@@ -216,7 +280,11 @@ $("#modeBtn").textContent=st.adv?"🔬":"🌿";document.documentElement.lang=S.l
 $("#appTitle").textContent=S.lang==="en"?"365 Bible Comic Adventure":S.lang==="cn"?"365 圣经漫画大冒险":"365 聖經漫畫大冒險";}
 function setLang(l){S.lang=l;save();render()}
 function toggleMode(){S.settings.adv=!S.settings.adv;save();render()}
-function go(v){view=v;stopPlay();render();window.scrollTo(0,0)}
+function go(v){view=v;stopPlay();render();window.scrollTo(0,0);if(v==="map")scrollToday()}
+function setMapView(v){S.settings.mapView=v;save();render();if(v==="map")scrollToday()}
+function scrollToday(){setTimeout(()=>{const e=document.getElementById("todayStation");if(e&&nextDay()>=4)e.scrollIntoView({block:"center"})},60)}
+function onDaySearch(el){F.q=el.value;const pos=el.selectionStart;render(true);const n=document.getElementById("daySearch");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
+function setFilter(k,v){F[k]=v;render(true)}
 function nextDay(){for(let i=0;i<30;i++)if(!P().done[i+1])return i;return 29}
 function doneCount(){return Object.keys(P().done).length}
 function toggleSen(id){const a=P().sen,i=a.indexOf(id);i>=0?a.splice(i,1):a.push(id);save();render()}
@@ -237,13 +305,104 @@ ${S.lang==="cn"?`<div class="card note">${t("cnNote")}</div>`:""}
 <div class="card"><h2>${t("levels")}</h2>${levelCards()}</div>
 <div class="card"><h2>${S.lang==="en"?"SEN support versions (combine freely)":"SEN 支援版本（可自由組合）"}</h2>${senPicker()}</div>
 <div class="card note"><b>${t("planTitle")}</b><p>${t("planBody")}</p><p class="muted">${t("noAds")} · ${t("version")}</p></div>`}
-function mapHTML(){const nd=nextDay();
-let stations=DAYS.map((d,i)=>`<button class="station ${P().done[i+1]?"done":""} ${i===nd?"today":""}" onclick="openDay(${i})" aria-label="${t("day").replace("{n}",i+1)} ${esc(L(d.t))}"><div class="d">${t("day").replace("{n}",i+1)} ${P().done[i+1]?"⭐":""}</div><div class="ic">${d.icon}</div><div class="t">${esc(L(d.t))}</div></button>`).join("");
-stations+=Array.from({length:35},(_,k)=>`<div class="station soon" aria-disabled="true"><div class="d">${t("day").replace("{n}",31+k)}</div><div class="ic">🔒</div><div class="t">${t("soon")}</div></div>`).join("");
-return `<div class="card"><h2>🗺️ ${t("mapTitle")}</h2><p class="muted">${t("mapSub")}</p><div class="map">${stations}</div>
-<p class="muted">… ${t("day").replace("{n}",66)}–365 ${t("soon")}</p></div>
-<div class="card"><h2>${t("regions")}</h2><div class="regions">${REGIONS.map((r,i)=>`<div class="region"><b>${i+1}. ${S.lang==="en"?r[1]:r[0]}</b><br><span class="muted">${r[2]}</span>${i===0?`<br><span class="badge">${t("day").replace("{n}",1)}–30</span>`:`<br><span class="muted">${t("soon")}</span>`}</div>`).join("")}</div></div>
-<div class="card"><h2>${t("books")} (66)</h2><div class="books">${(S.lang==="en"?BOOKS_EN:BOOKS).map((b,i)=>`<div>${i+1}. ${b}</div>`).join("")}</div></div>
+function mapToolbar(){const mv=S.settings.mapView||"map";
+return `<div class="viewseg" role="group" aria-label="Map view">
+<button class="${mv==="map"?"on":""}" onclick="setMapView('map')" aria-pressed="${mv==="map"}">${t("viewMap")}</button>
+<button class="${mv==="cat"?"on":""}" onclick="setMapView('cat')" aria-pressed="${mv==="cat"}">${t("viewCat")}</button>
+<button class="${mv==="grid"?"on":""}" onclick="setMapView('grid')" aria-pressed="${mv==="grid"}">${t("viewGrid")}</button></div>
+<div class="searchrow"><input type="text" id="daySearch" placeholder="${t("searchDay")}" value="${esc(F.q)}" oninput="onDaySearch(this)" aria-label="${t("searchDay")}"></div>`}
+function matchQ(i){const q=F.q.trim().toLowerCase();if(!q)return true;const d=DAYS[i];
+const hay=[i+1,d.t[0],d.t[1],d.ch[0],d.ch[1],d.pl[0],d.pl[1],d.r[0],d.r[1],"創世記","Genesis",REGIONS[0][0],REGIONS[0][1],...DAY_THEMES[i].map(id=>{const th=THEMES.find(x=>x[0]===id);return th?th[1]+" "+th[2]:""})].join(" ").toLowerCase();
+return hay.includes(q)}
+function matchFilters(i){const d=DAYS[i];
+if(F.test==="nt")return false;
+if(F.region>0)return false;
+if(F.book>0)return false;
+if(F.theme&&!DAY_THEMES[i].includes(F.theme))return false;
+if(F.person){const pe=PEOPLE.find(x=>x[0]===F.person);const names=pe?pe:[F.person];
+if(!names.some(n=>d.ch[0].includes(n)||d.ch[1].toLowerCase().includes(String(n).toLowerCase())))return false}
+if(F.status==="done"&&!P().done[i+1])return false;
+if(F.status==="todo"&&P().done[i+1])return false;
+if(F.status==="soon")return false;
+return matchQ(i)}
+function futureRegions(){return REGION_META.map((m,i)=>({m,i})).filter(x=>{
+if(x.i===0)return false;
+if(F.region>=0&&F.region!==x.i)return false;
+if(F.test!=="all"&&x.m.test!=="both"&&x.m.test!==F.test)return false;
+if(F.theme==="jesus"&&!(x.i>=6&&x.i<=8))return false;
+if(F.person==="耶穌"&&!(x.i>=6&&x.i<=8))return false;
+if(F.book>=0){const bookRegion=F.book<5?1:F.book<8?2:F.book<16?3:F.book<22?4:F.book<39?5:F.book<43?6:F.book===43?7:F.book<57?8:F.book<65?9:10;
+if(x.i!==bookRegion)return false}
+if(F.status==="done"||F.status==="todo")return false;
+return true})}
+function advMapHTML(){const nd=nextDay();const big=sen("big");
+const gap=big?124:98,top=262,lmGap=138;
+const pts=DAYS.map((d,i)=>({x:i%2?74:26,y:top+i*gap,i}));
+const lmY=top+30*gap+40;
+const lms=REGION_META.slice(1).map((m,k)=>({x:50,y:lmY+k*lmGap,m,idx:k+1}));
+const H=lmY+11*lmGap+110;
+const all=[{x:50,y:102},...pts,...lms];
+const path=all.map((pt,i)=>(i?"L":"M")+pt.x*10+" "+pt.y).join(" ");
+const dc1=DAYS.filter((d,i)=>P().done[i+1]).length;
+const calm=sen("calm")||S.settings.reduce;
+let html=`<div class="advmap" style="height:${H}px" role="group" aria-label="${t("viewMap")}">
+<svg class="route" viewBox="0 0 1000 ${H}" preserveAspectRatio="none" aria-hidden="true">
+<ellipse cx="140" cy="240" rx="230" ry="90" fill="#bfe0c8" opacity="${calm?.35:.6}"/>
+<ellipse cx="880" cy="900" rx="260" ry="110" fill="#f7ddae" opacity="${calm?.3:.55}"/>
+<ellipse cx="120" cy="1900" rx="240" ry="100" fill="#cfe4f2" opacity="${calm?.3:.5}"/>
+<ellipse cx="880" cy="3000" rx="260" ry="110" fill="#e6d7f2" opacity="${calm?.3:.45}"/>
+<path d="${path}" fill="none" stroke="${calm?"#8aa79b":"#1d6f5c"}" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 26" opacity=".85"/>
+<path d="${path}" fill="none" stroke="#e8873a" stroke-width="3" stroke-linecap="round" opacity=".35"/></svg>
+<div class="landmark open" style="left:50%;top:102px"><span class="lic">${REGION_META[0].icon}</span><b>1. ${S.lang==="en"?REGIONS[0][1]:REGIONS[0][0]}</b><br><span>${t("regionDays").replace("{a}",1).replace("{b}",30)} · ${REGIONS[0][2]}</span>
+<div class="prog" role="progressbar" aria-valuenow="${dc1}" aria-valuemin="0" aria-valuemax="30"><i style="width:${Math.round(dc1/30*100)}%"></i></div>
+<span>${t("regionProg").replace("{n}",dc1).replace("{m}",30)}</span></div>`;
+html+=pts.map(pt=>{const d=DAYS[pt.i],done=!!P().done[pt.i+1],today=pt.i===nd;
+return `<button class="dotstation ${done?"done":""} ${today?"today":""}" ${today?'id="todayStation"':""} style="left:${pt.x}%;top:${pt.y}px" onclick="openDay(${pt.i})" aria-label="${t("day").replace("{n}",pt.i+1)} ${esc(L(d.t))}${done?" ✓ "+t("stDone"):""}${today?" · "+t("todayStation"):""}">
+<div class="d">${t("day").replace("{n}",pt.i+1)}${done?" ✓⭐":""}</div><div class="ic" aria-hidden="true">${d.icon}</div><div class="t">${esc(L(d.t))}</div>
+${today?`<span class="todaybadge">📍 ${t("todayStation")}</span>`:""}</button>`}).join("");
+html+=lms.map(lm=>`<div class="landmark" style="left:${lm.x}%;top:${lm.y}px" aria-label="${lm.idx+1}. ${S.lang==="en"?REGIONS[lm.idx][1]:REGIONS[lm.idx][0]} ${t("soon")}">
+<span class="lic" aria-hidden="true">${lm.m.icon}</span><b>${lm.idx+1}. ${S.lang==="en"?REGIONS[lm.idx][1]:REGIONS[lm.idx][0]}</b><br>
+<span>${t("regionDays").replace("{a}",lm.m.a).replace("{b}",lm.m.b)} · ${REGIONS[lm.idx][2]}</span>
+<div class="prog"><i style="width:0%"></i></div><span>🔒 ${t("soon")} · ${t("regionProg").replace("{n}",0).replace("{m}",lm.m.b-lm.m.a+1)}</span></div>`).join("");
+html+=`</div>
+<details class="textroute"><summary>${t("textRoute")}</summary><ol>
+<li><b>1. ${S.lang==="en"?REGIONS[0][1]:REGIONS[0][0]}</b> (${t("regionDays").replace("{a}",1).replace("{b}",30)})<ol>
+${DAYS.map((d,i)=>`<li><button class="btn alt" style="min-height:48px;padding:6px 14px;margin:3px 0" onclick="openDay(${i})">${t("day").replace("{n}",i+1)}：${esc(L(d.t))}${P().done[i+1]?" ✓":""}${i===nd?" 📍":""}</button></li>`).join("")}</ol></li>
+${REGION_META.slice(1).map((m,k)=>`<li><b>${k+2}. ${S.lang==="en"?REGIONS[k+1][1]:REGIONS[k+1][0]}</b> (${t("regionDays").replace("{a}",m.a).replace("{b}",m.b)}) 🔒 ${t("soon")}</li>`).join("")}
+</ol></details>`;
+return html}
+function catHTML(){const nd=nextDay();
+const chip=(k,v,label,soon)=>`<button class="fchip ${String(F[k])===String(v)?"on":""} ${soon?"soon":""}" onclick="setFilter('${k}',${typeof v==="number"?v:"'"+v+"'"})" aria-pressed="${String(F[k])===String(v)}">${label}</button>`;
+let html=`<div class="chiprow" role="group" aria-label="${t("byTestament")}"><span class="lbl">${t("byTestament")}</span>${chip("test","all",t("all"))}${chip("test","ot","📜 "+t("ot"))}${chip("test","nt","✝️ "+t("nt"),true)}</div>
+<div class="chiprow" role="group" aria-label="${t("byStatus")}"><span class="lbl">${t("byStatus")}</span>${chip("status","all",t("all"))}${chip("status","done","✓ "+t("stDone"))}${chip("status","todo","🌱 "+t("stTodo"))}${chip("status","soon","🔒 "+t("stSoon"))}</div>
+<div class="chiprow" role="group" aria-label="${t("byRegion")}"><span class="lbl">${t("byRegion")}</span>${chip("region",-1,t("all"))}${REGIONS.map((r,i)=>chip("region",i,REGION_META[i].icon+" "+(S.lang==="en"?r[1]:r[0]),i>0)).join("")}</div>
+<div class="chiprow" role="group" aria-label="${t("byTheme")}"><span class="lbl">${t("byTheme")}</span>${chip("theme","",t("all"))}${THEMES.map(th=>chip("theme",th[0],S.lang==="en"?th[2]:th[1],th[0]==="jesus")).join("")}</div>
+<div class="chiprow" role="group" aria-label="${t("byPerson")}"><span class="lbl">${t("byPerson")}</span>${chip("person","",t("all"))}${PEOPLE.map(pe=>chip("person",pe[0],S.lang==="en"?pe[1]:pe[0],pe[0]==="耶穌")).join("")}</div>
+<div class="chiprow"><span class="lbl">${t("byBook")}</span><select onchange="setFilter('book',+this.value)" aria-label="${t("byBook")}">
+<option value="-1" ${F.book===-1?"selected":""}>${t("all")} (66)</option>
+${BOOKS.map((b,i)=>`<option value="${i}" ${F.book===i?"selected":""}>${i+1}. ${S.lang==="en"?BOOKS_EN[i]:b}${i>0?" 🔒":""}</option>`).join("")}</select></div>`;
+const list=DAYS.map((d,i)=>i).filter(matchFilters);
+const fut=futureRegions();
+const showFuture=fut.length&&(F.test==="nt"||F.region>0||F.book>0||F.theme==="jesus"||F.person==="耶穌"||F.status==="soon");
+html+=`<p class="muted">${t("results").replace("{n}",list.length)}${list.length||showFuture?"":` · ${t("noResult")}`}</p>`;
+html+=list.map(i=>{const d=DAYS[i],done=!!P().done[i+1];
+return `<button class="lesson ${done?"done":""} ${i===nd?"today":""}" onclick="openDay(${i})" aria-label="${t("day").replace("{n}",i+1)} ${esc(L(d.t))}">
+<span class="ic" aria-hidden="true">${d.icon}</span><span><b>${t("day").replace("{n}",i+1)}：${esc(L(d.t))}</b> ${done?"✓⭐":i===nd?"📍":""}<br>
+<span class="muted">${esc(L(d.r))} · ${esc(d.vr)}</span>${dayTags(i)}</span></button>`}).join("");
+if(showFuture)html+=`<div class="note"><b>🔒 ${t("futureNote")}</b></div>`+fut.map(x=>`<div class="region" style="margin-top:10px"><b>${REGION_META[x.i].icon} ${x.i+1}. ${S.lang==="en"?REGIONS[x.i][1]:REGIONS[x.i][0]}</b><br>
+<span class="muted">${t("regionDays").replace("{a}",x.m.a).replace("{b}",x.m.b)} · ${REGIONS[x.i][2]} · ${x.m.test==="nt"?t("nt"):x.m.test==="ot"?t("ot"):t("ot")+"＋"+t("nt")}</span><br>
+<span class="badge">🔒 ${t("soon")}</span></div>`).join("");
+if(!list.length&&!showFuture)html+=`<button class="btn alt" onclick="F={test:'all',region:-1,book:-1,theme:'',person:'',status:'all',q:''};render(true)">${t("clearFilter")}</button>`;
+return html}
+function gridHTML(){const nd=nextDay();
+let stations=DAYS.map((d,i)=>({d,i})).filter(x=>matchQ(x.i)).map(x=>`<button class="station ${P().done[x.i+1]?"done":""} ${x.i===nd?"today":""}" ${x.i===nd?'id="todayStation"':""} onclick="openDay(${x.i})" aria-label="${t("day").replace("{n}",x.i+1)} ${esc(L(x.d.t))}"><div class="d">${t("day").replace("{n}",x.i+1)} ${P().done[x.i+1]?"✓⭐":""}</div><div class="ic">${x.d.icon}</div><div class="t">${esc(L(x.d.t))}</div></button>`).join("");
+if(!F.q)stations+=Array.from({length:35},(_,k)=>`<div class="station soon" aria-disabled="true"><div class="d">${t("day").replace("{n}",31+k)}</div><div class="ic">🔒</div><div class="t">${t("soon")}</div></div>`).join("");
+return `<div class="map">${stations}</div><p class="muted">… ${t("day").replace("{n}",66)}–365 ${t("soon")}</p>`}
+function mapHTML(){const mv=S.settings.mapView||"map";
+return `<div class="card"><h2>🗺️ ${t("mapTitle")}</h2><p class="muted">${t("mapSub")}</p>${mapToolbar()}
+${mv==="cat"?catHTML():mv==="grid"?gridHTML():advMapHTML()}</div>
+<div class="card"><h2>${t("regions")}</h2><div class="regions">${REGIONS.map((r,i)=>`<div class="region"><b>${REGION_META[i].icon} ${i+1}. ${S.lang==="en"?r[1]:r[0]}</b><br><span class="muted">${r[2]} · ${t("regionDays").replace("{a}",REGION_META[i].a).replace("{b}",REGION_META[i].b)}</span>${i===0?`<br><span class="badge">${t("day").replace("{n}",1)}–30</span>`:`<br><span class="muted">🔒 ${t("soon")}</span>`}</div>`).join("")}</div></div>
+<div class="card"><h2>${t("books")} (66)</h2><div class="books">${(S.lang==="en"?BOOKS_EN:BOOKS).map((b,i)=>`<div>${i+1}. ${b}${i>0?" 🔒":""}</div>`).join("")}</div></div>
 ${S.settings.adv?advHTML():""}`}
 function advHTML(){const q=searchQ.toLowerCase();const rows=DAYS.map((d,i)=>({d,i})).filter(x=>!q||(x.i+1+" "+x.d.t.join(" ")+" "+x.d.r.join(" ")).toLowerCase().includes(q))
 .map(x=>`<tr><td>${x.i+1}</td><td><button class="btn alt" style="min-height:44px;padding:6px 14px" onclick="openDay(${x.i})">${esc(L(x.d.t))}</button></td><td>${esc(L(x.d.r))}</td><td>${esc(L(x.d.yr))}</td><td>${P().done[x.i+1]?"⭐":""}</td></tr>`).join("");
@@ -401,6 +560,7 @@ if(q.get("lang"))S.lang=q.get("lang");
 if(q.get("level"))P().level=+q.get("level");
 if(q.get("sen")!==null)P().sen=q.get("sen")?q.get("sen").split(","):[];
 if(q.get("adv"))S.settings.adv=true;
+if(q.get("mapview"))S.settings.mapView=q.get("mapview");
 if(q.get("view")==="day"){dayIdx=+(q.get("day")||0);step=+(q.get("step")||0);view="day"}
 else if(q.get("view"))view=q.get("view");})();
 if(new URLSearchParams(location.search).get("uitest")){window.addEventListener("load",()=>{const out=[];try{
@@ -415,6 +575,13 @@ S.lang="en";go("home");out.push("enHome="+document.body.innerHTML.includes("One 
 S.lang="cn";go("home");out.push("cnNote="+document.body.innerHTML.includes("简体"));
 S.lang="zh";go("parent");out.push("parent="+document.body.innerHTML.includes("家長"));
 go("map");out.push("mapSoon="+document.body.innerHTML.includes("製作中"));
+go("map");out.push("advMap="+document.body.innerHTML.includes("advmap"));out.push("todayStation="+!!document.getElementById("todayStation"));
+setMapView("cat");F.q="挪亞";render(true);out.push("searchZh="+document.body.innerHTML.includes("挪亞造方舟"));
+F.q="Noah";render(true);out.push("searchEn="+document.body.innerHTML.includes("挪亞造方舟"));
+F.q="";F.theme="jesus";render(true);out.push("catJesusSoon="+document.body.innerHTML.includes("製作中"));
+F.theme="";F.test="nt";render(true);out.push("catNTSoon="+document.body.innerHTML.includes("伯利恆與加利利"));
+F.test="all";setMapView("grid");out.push("gridView="+document.body.innerHTML.includes("station"));
+setMapView("map");out.push("noOverflow="+(document.documentElement.scrollWidth<=window.innerWidth+1));out.push("mapViewPersist="+JSON.parse(localStorage.getItem(KEY)).settings.mapView);
 save();const re=JSON.parse(localStorage.getItem(KEY));out.push("persistPoints="+re.profiles[re.cur].points);
 }catch(e){out.push("ERROR="+e.message)}
 const pre=document.createElement("pre");pre.id="uitest";pre.textContent="UITEST "+out.join(" ");document.body.appendChild(pre)})}
