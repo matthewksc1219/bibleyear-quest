@@ -169,6 +169,7 @@ body.sen-big .dotstation{width:min(52vw,190px);min-height:110px;font-size:1.1rem
 body.sen-big .fchip,body.sen-big .viewseg button{min-height:64px;font-size:1.05rem}
 body.sen-big .lesson{min-height:92px}
 @media(min-width:768px){.dotstation{width:180px}.landmark{width:380px}}
+body.proj{font-size:130%}body.proj #bottomNav{display:none}body.proj .card{max-width:1100px;margin:auto}
 </style>
 </head>
 <body>
@@ -188,9 +189,9 @@ body.sen-big .lesson{min-height:92px}
 "use strict";
 /* ============ i18n UI (繁/简/EN) ; day content 繁/EN, 简介面+繁內容誠實標示 ============ */
 const UI={
-zh:{today:"今日旅程",map:"365 地圖",cards:"收集冊",parent:"家長／老師",settings:"設定",start:"開始今日旅程",cont:"繼續旅程",day:"第 {n} 日",points:"分",doneDays:"已完成 {n} / 365 日",grace:"恩典補讀：漏咗日子唔緊要，唔扣分、唔清零，慢慢補返就得。",levels:"揀你嘅程度（隨時可切換，進度保留）",lv1:"小小探險家",lv1a:"約 6–8 歲／SEN 友善・每日 5–8 分鐘",lv1d:"4 格漫畫、金句一句、圖卡任務，聽故事走完整本聖經主線。",lv2:"兒童漫畫版",lv2a:"約 9–12 歲・每日 10–12 分鐘",lv2d:"8 格分鏡、重點經文、金句填空、理解任務，覆蓋 66 卷每一卷。",lv3:"青少年完整版",lv3a:"約 13–17 歲・每日 15–20 分鐘",lv3d:"逐章讀完整本（每日約 3–4 章）、背景卡、查經問題、靈修筆記。",mapTitle:"365 日地圖",mapSub:"首 90 日（創世記至申命記）已開放；第 91–365 日製作中，唔扮有內容。",soon:"製作中",regions:"全年 12 個地區",books:"66 卷覆蓋計劃",planTitle:"一年點讀完？",planBody:"青少年版逐章讀完整本聖經 1,189 章，每日約 3–4 章（舊約＋新約／詩篇混合）；兒童版每日重點段落覆蓋 66 卷每一卷同主要人物事件；小小探險家以故事主線走完整本。",steps:["漫畫","經文","金句","任務","反思","靈修","結算"],comic:"動態漫畫",comicNote:"原創分格插圖＋廣東話旁白＋字幕同步播放；減少動畫模式靜態逐格，旁白照播。",play:"▶ 播放",pause:"⏸ 暫停",prev:"上一格",next:"下一格",panel:"第 {n} 格",paraphraseTag:"意譯對白（唔係經文原話）",scripture:"今日經文",guide:"廣東話意譯導讀（意譯，唔係譯本原文）",listen:"🔊 朗讀",verse:"每日金句",verseSrc:"金句短引，出處見下；現代譯本未授權，唔嵌入全文。",fill:"金句填空：揀啱缺少嘅詞",quiz:"今日任務",quizKids:"撳啱答案",right:"答啱啦，好叻！🎉",wrong:"唔緊要，俾個提示你再試下，唔扣分。",reflect:"每日反思",reflectPh:"寫低你嘅想法（只存喺呢部裝置）…",skip:"跳過（唔扣分）",devotion:"每日靈修",prayer:"短禱告",quiet:"安靜一陣",quietBtn:"開始安靜 30 秒",action:"今日小行動",finish:"完成今日旅程",result:"今日完成！",earned:"得到 {n} 分",total:"總分 {n}",unlock:"解鎖收集卡",nextDay:"去下一日",backHome:"返主頁",parentTitle:"家長／主日學老師模式",completion:"完成率",verseMastery:"金句掌握（填空答啱次數）",worksheet:"列印每週學習單",profile:"學童檔案",addProfile:"新增檔案",profileName:"檔案名稱",settingsTitle:"設定",fontSize:"字體大小",normal:"一般",big:"大",xbig:"特大",contrast:"高對比",dark:"深色模式",reduce:"減少動畫／低刺激",advMode:"進階模式（查經工具＋日程總覽）",advTitle:"進階：日程總覽",searchPh:"搜尋日子／標題／經文…",cnNote:"繁體／簡體／英文三語齊全（首 90 日內容）；第 91–365 日製作中。",noAds:"永不賣廣告・進度只存裝置・唔收集兒童個人資料",bgCard:"背景卡",think:"查經思考",reading:"今日閱讀範圍",keyPeople:"人物",keyPlace:"地點",week:"第 {n} 週學習單",nameLine:"姓名：__________　日期：__________",reflectLine:"反思：________________________________________",verseLine:"金句：",graceBadge:"恩典日",streak:"連續 {n} 日",cardsTitle:"人物／地點收集冊",locked:"未解鎖",reset:"重設進度",resetAsk:"確定重設呢個檔案嘅進度？",yes:"確定",cancel:"取消",back:"返回",stepNext:"下一步",stepBack:"上一步",version:"v0.5.0 首 90 日・三語齊全・旁白加快版"},
-cn:{today:"今日旅程",map:"365 地图",cards:"收集册",parent:"家长／老师",settings:"设定",start:"开始今日旅程",cont:"继续旅程",day:"第 {n} 日",points:"分",doneDays:"已完成 {n} / 365 日",grace:"恩典补读：漏了日子不要紧，不扣分、不清零，慢慢补回就好。",levels:"选择程度（随时可切换，进度保留）",lv1:"小小探险家",lv1a:"约 6–8 岁／SEN 友善・每日 5–8 分钟",lv1d:"4 格漫画、金句一句、图卡任务，听故事走完整本圣经主线。",lv2:"儿童漫画版",lv2a:"约 9–12 岁・每日 10–12 分钟",lv2d:"8 格分镜、重点经文、金句填空、理解任务，覆盖 66 卷每一卷。",lv3:"青少年完整版",lv3a:"约 13–17 岁・每日 15–20 分钟",lv3d:"逐章读完整本（每日约 3–4 章）、背景卡、查经问题、灵修笔记。",mapTitle:"365 日地图",mapSub:"首 90 日（创世记至申命记）已开放；第 91–365 日制作中，不假装有内容。",soon:"制作中",regions:"全年 12 个地区",books:"66 卷覆盖计划",planTitle:"一年怎样读完？",planBody:"青少年版逐章读完整本圣经 1,189 章，每日约 3–4 章；儿童版每日重点段落覆盖 66 卷；小小探险家以故事主线走完整本。",steps:["漫画","经文","金句","任务","反思","灵修","结算"],comic:"动态漫画",comicNote:"原创分格插图＋旁白＋字幕同步播放；减少动画模式静态逐格，旁白照播。",play:"▶ 播放",pause:"⏸ 暂停",prev:"上一格",next:"下一格",panel:"第 {n} 格",paraphraseTag:"意译对白（不是经文原话）",scripture:"今日经文",guide:"意译导读（意译，不是译本原文）",listen:"🔊 朗读",verse:"每日金句",verseSrc:"金句短引，出处见下；现代译本未授权，不嵌入全文。",fill:"金句填空：选对缺少的词",quiz:"今日任务",quizKids:"点选正确答案",right:"答对了，很棒！🎉",wrong:"不要紧，给你提示再试，不扣分。",reflect:"每日反思",reflectPh:"写下你的想法（只存在这部装置）…",skip:"跳过（不扣分）",devotion:"每日灵修",prayer:"短祷告",quiet:"安静一会儿",quietBtn:"开始安静 30 秒",action:"今日小行动",finish:"完成今日旅程",result:"今日完成！",earned:"得到 {n} 分",total:"总分 {n}",unlock:"解锁收集卡",nextDay:"去下一日",backHome:"回主页",parentTitle:"家长／主日学老师模式",completion:"完成率",verseMastery:"金句掌握（填空答对次数）",worksheet:"打印每周学习单",profile:"学童档案",addProfile:"新增档案",profileName:"档案名称",settingsTitle:"设定",fontSize:"字体大小",normal:"一般",big:"大",xbig:"特大",contrast:"高对比",dark:"深色模式",reduce:"减少动画／低刺激",advMode:"进阶模式（查经工具＋日程总览）",advTitle:"进阶：日程总览",searchPh:"搜寻日子／标题／经文…",cnNote:"繁体／简体／英文三语齐全（首 90 日内容）；第 91–365 日制作中。",noAds:"永不卖广告・进度只存装置・不收集儿童个人资料",bgCard:"背景卡",think:"查经思考",reading:"今日阅读范围",keyPeople:"人物",keyPlace:"地点",week:"第 {n} 周学习单",nameLine:"姓名：__________　日期：__________",reflectLine:"反思：________________________________________",verseLine:"金句：",graceBadge:"恩典日",streak:"连续 {n} 日",cardsTitle:"人物／地点收集册",locked:"未解锁",reset:"重设进度",resetAsk:"确定重设这个档案的进度？",yes:"确定",cancel:"取消",back:"返回",stepNext:"下一步",stepBack:"上一步",version:"v0.5.0 首 90 日・三语齐全・旁白加快版"},
-en:{today:"Today",map:"365 Map",cards:"Cards",parent:"Parents",settings:"Settings",start:"Start today's journey",cont:"Continue journey",day:"Day {n}",points:"pts",doneDays:"{n} / 365 days done",grace:"Grace catch-up: missed days are okay — no points lost, never reset to zero. Just pick up again.",levels:"Choose your level (switch anytime, progress kept)",lv1:"Little Explorer",lv1a:"Ages ~6–8 / SEN-friendly · 5–8 min/day",lv1d:"4-panel comic, one verse, picture tasks — the whole Bible story line.",lv2:"Kids Comic Edition",lv2a:"Ages ~9–12 · 10–12 min/day",lv2d:"8 panels, key passages, verse fill-in, thinking tasks — all 66 books.",lv3:"Youth Full Edition",lv3a:"Ages ~13–17 · 15–20 min/day",lv3d:"Read every chapter (about 3–4 a day), background cards, study questions, journal.",mapTitle:"365-Day Map",mapSub:"First 90 days (Genesis to Deuteronomy) are open; Days 91–365 are in production — we won't pretend they exist.",soon:"In production",regions:"12 regions of the year",books:"66-book coverage plan",planTitle:"How to finish in a year?",planBody:"Youth read all 1,189 chapters, about 3–4 a day (Old + New Testament / Psalms mixed). Kids cover every one of the 66 books with key passages. Little Explorers follow the main story line through the whole Bible.",steps:["Comic","Scripture","Verse","Task","Reflect","Devotion","Done"],comic:"Motion comic",comicNote:"Original panel art with English narration and synced captions; reduced-motion shows static panels, narration still plays.",play:"▶ Play",pause:"⏸ Pause",prev:"Previous panel",next:"Next panel",panel:"Panel {n}",paraphraseTag:"Paraphrased dialogue (not the exact words of Scripture)",scripture:"Today's Scripture",guide:"Plain-language guide (paraphrase, not a Bible translation)",listen:"🔊 Listen",verse:"Verse of the Day",verseSrc:"Short quotation with reference below; modern translations are not embedded without a licence.",fill:"Fill in the missing word",quiz:"Today's task",quizKids:"Tap the right answer",right:"That's right — well done! 🎉",wrong:"It's okay — here's a hint, try again. No points lost.",reflect:"Daily reflection",reflectPh:"Write your thoughts (stored only on this device)…",skip:"Skip (no points lost)",devotion:"Daily devotion",prayer:"Short prayer",quiet:"Be still",quietBtn:"Start 30 quiet seconds",action:"Today's small action",finish:"Finish today's journey",result:"Day complete!",earned:"You earned {n} points",total:"Total {n} points",unlock:"Card unlocked",nextDay:"Next day",backHome:"Back home",parentTitle:"Parent / Sunday-school teacher mode",completion:"Completion",verseMastery:"Verse mastery (fill-in correct)",worksheet:"Print weekly worksheet",profile:"Child profile",addProfile:"Add profile",profileName:"Profile name",settingsTitle:"Settings",fontSize:"Font size",normal:"Normal",big:"Large",xbig:"Extra large",contrast:"High contrast",dark:"Dark mode",reduce:"Reduce motion / low stimulation",advMode:"Advanced mode (study tools + schedule)",advTitle:"Advanced: schedule overview",searchPh:"Search day / title / passage…",cnNote:"Traditional / Simplified / English all complete for the first 90 days; Days 91–365 are in production.",noAds:"Never any ads · progress stays on device · no child personal data collected",bgCard:"Background card",think:"Study thinking",reading:"Today's reading",keyPeople:"People",keyPlace:"Place",week:"Week {n} worksheet",nameLine:"Name: __________  Date: __________",reflectLine:"Reflection: ________________________________________",verseLine:"Verse: ",graceBadge:"Grace day",streak:"{n}-day streak",cardsTitle:"People & places collection",locked:"Locked",reset:"Reset progress",resetAsk:"Reset this profile's progress?",yes:"Yes",cancel:"Cancel",back:"Back",stepNext:"Next step",stepBack:"Previous step",version:"v0.5.0 First 90 days · Trilingual · Faster narration"}};
+zh:{today:"今日旅程",map:"365 地圖",cards:"收集冊",parent:"家長／老師",settings:"設定",start:"開始今日旅程",cont:"繼續旅程",day:"第 {n} 日",points:"分",doneDays:"已完成 {n} / 365 日",grace:"恩典補讀：漏咗日子唔緊要，唔扣分、唔清零，慢慢補返就得。",levels:"揀你嘅程度（隨時可切換，進度保留）",lv1:"小小探險家",lv1a:"約 6–8 歲／SEN 友善・每日 5–8 分鐘",lv1d:"4 格漫畫、金句一句、圖卡任務，聽故事走完整本聖經主線。",lv2:"兒童漫畫版",lv2a:"約 9–12 歲・每日 10–12 分鐘",lv2d:"8 格分鏡、重點經文、金句填空、理解任務，覆蓋 66 卷每一卷。",lv3:"青少年完整版",lv3a:"約 13–17 歲・每日 15–20 分鐘",lv3d:"逐章讀完整本（每日約 3–4 章）、背景卡、查經問題、靈修筆記。",mapTitle:"365 日地圖",mapSub:"首 90 日（創世記至申命記）已開放；第 91–365 日製作中，唔扮有內容。",soon:"製作中",regions:"全年 12 個地區",books:"66 卷覆蓋計劃",planTitle:"一年點讀完？",planBody:"青少年版逐章讀完整本聖經 1,189 章，每日約 3–4 章（舊約＋新約／詩篇混合）；兒童版每日重點段落覆蓋 66 卷每一卷同主要人物事件；小小探險家以故事主線走完整本。",steps:["漫畫","經文","金句","任務","反思","靈修","結算"],comic:"動態漫畫",comicNote:"原創分格插圖＋廣東話旁白＋字幕同步播放；減少動畫模式靜態逐格，旁白照播。",play:"▶ 播放",pause:"⏸ 暫停",prev:"上一格",next:"下一格",panel:"第 {n} 格",paraphraseTag:"意譯對白（唔係經文原話）",scripture:"今日經文",guide:"廣東話意譯導讀（意譯，唔係譯本原文）",listen:"🔊 朗讀",verse:"每日金句",verseSrc:"金句短引，出處見下；現代譯本未授權，唔嵌入全文。",fill:"金句填空：揀啱缺少嘅詞",quiz:"今日任務",quizKids:"撳啱答案",right:"答啱啦，好叻！🎉",wrong:"唔緊要，俾個提示你再試下，唔扣分。",reflect:"每日反思",reflectPh:"寫低你嘅想法（只存喺呢部裝置）…",skip:"跳過（唔扣分）",devotion:"每日靈修",prayer:"短禱告",quiet:"安靜一陣",quietBtn:"開始安靜 30 秒",action:"今日小行動",finish:"完成今日旅程",result:"今日完成！",earned:"得到 {n} 分",total:"總分 {n}",unlock:"解鎖收集卡",nextDay:"去下一日",backHome:"返主頁",parentTitle:"家長／主日學老師模式",completion:"完成率",verseMastery:"金句掌握（填空答啱次數）",worksheet:"列印每週學習單",profile:"學童檔案",addProfile:"新增檔案",profileName:"檔案名稱",settingsTitle:"設定",fontSize:"字體大小",normal:"一般",big:"大",xbig:"特大",contrast:"高對比",dark:"深色模式",reduce:"減少動畫／低刺激",advMode:"進階模式（查經工具＋日程總覽）",advTitle:"進階：日程總覽",searchPh:"搜尋日子／標題／經文…",cnNote:"繁體／簡體／英文三語齊全（首 90 日內容）；第 91–365 日製作中。",noAds:"永不賣廣告・進度只存裝置・唔收集兒童個人資料",bgCard:"背景卡",think:"查經思考",reading:"今日閱讀範圍",keyPeople:"人物",keyPlace:"地點",week:"第 {n} 週學習單",nameLine:"姓名：__________　日期：__________",reflectLine:"反思：________________________________________",verseLine:"金句：",graceBadge:"恩典日",streak:"連續 {n} 日",cardsTitle:"人物／地點收集冊",locked:"未解鎖",reset:"重設進度",resetAsk:"確定重設呢個檔案嘅進度？",yes:"確定",cancel:"取消",back:"返回",stepNext:"下一步",stepBack:"上一步",version:"v0.6.0 首 90 日・三語齊全・旁白加快版"},
+cn:{today:"今日旅程",map:"365 地图",cards:"收集册",parent:"家长／老师",settings:"设定",start:"开始今日旅程",cont:"继续旅程",day:"第 {n} 日",points:"分",doneDays:"已完成 {n} / 365 日",grace:"恩典补读：漏了日子不要紧，不扣分、不清零，慢慢补回就好。",levels:"选择程度（随时可切换，进度保留）",lv1:"小小探险家",lv1a:"约 6–8 岁／SEN 友善・每日 5–8 分钟",lv1d:"4 格漫画、金句一句、图卡任务，听故事走完整本圣经主线。",lv2:"儿童漫画版",lv2a:"约 9–12 岁・每日 10–12 分钟",lv2d:"8 格分镜、重点经文、金句填空、理解任务，覆盖 66 卷每一卷。",lv3:"青少年完整版",lv3a:"约 13–17 岁・每日 15–20 分钟",lv3d:"逐章读完整本（每日约 3–4 章）、背景卡、查经问题、灵修笔记。",mapTitle:"365 日地图",mapSub:"首 90 日（创世记至申命记）已开放；第 91–365 日制作中，不假装有内容。",soon:"制作中",regions:"全年 12 个地区",books:"66 卷覆盖计划",planTitle:"一年怎样读完？",planBody:"青少年版逐章读完整本圣经 1,189 章，每日约 3–4 章；儿童版每日重点段落覆盖 66 卷；小小探险家以故事主线走完整本。",steps:["漫画","经文","金句","任务","反思","灵修","结算"],comic:"动态漫画",comicNote:"原创分格插图＋旁白＋字幕同步播放；减少动画模式静态逐格，旁白照播。",play:"▶ 播放",pause:"⏸ 暂停",prev:"上一格",next:"下一格",panel:"第 {n} 格",paraphraseTag:"意译对白（不是经文原话）",scripture:"今日经文",guide:"意译导读（意译，不是译本原文）",listen:"🔊 朗读",verse:"每日金句",verseSrc:"金句短引，出处见下；现代译本未授权，不嵌入全文。",fill:"金句填空：选对缺少的词",quiz:"今日任务",quizKids:"点选正确答案",right:"答对了，很棒！🎉",wrong:"不要紧，给你提示再试，不扣分。",reflect:"每日反思",reflectPh:"写下你的想法（只存在这部装置）…",skip:"跳过（不扣分）",devotion:"每日灵修",prayer:"短祷告",quiet:"安静一会儿",quietBtn:"开始安静 30 秒",action:"今日小行动",finish:"完成今日旅程",result:"今日完成！",earned:"得到 {n} 分",total:"总分 {n}",unlock:"解锁收集卡",nextDay:"去下一日",backHome:"回主页",parentTitle:"家长／主日学老师模式",completion:"完成率",verseMastery:"金句掌握（填空答对次数）",worksheet:"打印每周学习单",profile:"学童档案",addProfile:"新增档案",profileName:"档案名称",settingsTitle:"设定",fontSize:"字体大小",normal:"一般",big:"大",xbig:"特大",contrast:"高对比",dark:"深色模式",reduce:"减少动画／低刺激",advMode:"进阶模式（查经工具＋日程总览）",advTitle:"进阶：日程总览",searchPh:"搜寻日子／标题／经文…",cnNote:"繁体／简体／英文三语齐全（首 90 日内容）；第 91–365 日制作中。",noAds:"永不卖广告・进度只存装置・不收集儿童个人资料",bgCard:"背景卡",think:"查经思考",reading:"今日阅读范围",keyPeople:"人物",keyPlace:"地点",week:"第 {n} 周学习单",nameLine:"姓名：__________　日期：__________",reflectLine:"反思：________________________________________",verseLine:"金句：",graceBadge:"恩典日",streak:"连续 {n} 日",cardsTitle:"人物／地点收集册",locked:"未解锁",reset:"重设进度",resetAsk:"确定重设这个档案的进度？",yes:"确定",cancel:"取消",back:"返回",stepNext:"下一步",stepBack:"上一步",version:"v0.6.0 首 90 日・三语齐全・旁白加快版"},
+en:{today:"Today",map:"365 Map",cards:"Cards",parent:"Parents",settings:"Settings",start:"Start today's journey",cont:"Continue journey",day:"Day {n}",points:"pts",doneDays:"{n} / 365 days done",grace:"Grace catch-up: missed days are okay — no points lost, never reset to zero. Just pick up again.",levels:"Choose your level (switch anytime, progress kept)",lv1:"Little Explorer",lv1a:"Ages ~6–8 / SEN-friendly · 5–8 min/day",lv1d:"4-panel comic, one verse, picture tasks — the whole Bible story line.",lv2:"Kids Comic Edition",lv2a:"Ages ~9–12 · 10–12 min/day",lv2d:"8 panels, key passages, verse fill-in, thinking tasks — all 66 books.",lv3:"Youth Full Edition",lv3a:"Ages ~13–17 · 15–20 min/day",lv3d:"Read every chapter (about 3–4 a day), background cards, study questions, journal.",mapTitle:"365-Day Map",mapSub:"First 90 days (Genesis to Deuteronomy) are open; Days 91–365 are in production — we won't pretend they exist.",soon:"In production",regions:"12 regions of the year",books:"66-book coverage plan",planTitle:"How to finish in a year?",planBody:"Youth read all 1,189 chapters, about 3–4 a day (Old + New Testament / Psalms mixed). Kids cover every one of the 66 books with key passages. Little Explorers follow the main story line through the whole Bible.",steps:["Comic","Scripture","Verse","Task","Reflect","Devotion","Done"],comic:"Motion comic",comicNote:"Original panel art with English narration and synced captions; reduced-motion shows static panels, narration still plays.",play:"▶ Play",pause:"⏸ Pause",prev:"Previous panel",next:"Next panel",panel:"Panel {n}",paraphraseTag:"Paraphrased dialogue (not the exact words of Scripture)",scripture:"Today's Scripture",guide:"Plain-language guide (paraphrase, not a Bible translation)",listen:"🔊 Listen",verse:"Verse of the Day",verseSrc:"Short quotation with reference below; modern translations are not embedded without a licence.",fill:"Fill in the missing word",quiz:"Today's task",quizKids:"Tap the right answer",right:"That's right — well done! 🎉",wrong:"It's okay — here's a hint, try again. No points lost.",reflect:"Daily reflection",reflectPh:"Write your thoughts (stored only on this device)…",skip:"Skip (no points lost)",devotion:"Daily devotion",prayer:"Short prayer",quiet:"Be still",quietBtn:"Start 30 quiet seconds",action:"Today's small action",finish:"Finish today's journey",result:"Day complete!",earned:"You earned {n} points",total:"Total {n} points",unlock:"Card unlocked",nextDay:"Next day",backHome:"Back home",parentTitle:"Parent / Sunday-school teacher mode",completion:"Completion",verseMastery:"Verse mastery (fill-in correct)",worksheet:"Print weekly worksheet",profile:"Child profile",addProfile:"Add profile",profileName:"Profile name",settingsTitle:"Settings",fontSize:"Font size",normal:"Normal",big:"Large",xbig:"Extra large",contrast:"High contrast",dark:"Dark mode",reduce:"Reduce motion / low stimulation",advMode:"Advanced mode (study tools + schedule)",advTitle:"Advanced: schedule overview",searchPh:"Search day / title / passage…",cnNote:"Traditional / Simplified / English all complete for the first 90 days; Days 91–365 are in production.",noAds:"Never any ads · progress stays on device · no child personal data collected",bgCard:"Background card",think:"Study thinking",reading:"Today's reading",keyPeople:"People",keyPlace:"Place",week:"Week {n} worksheet",nameLine:"Name: __________  Date: __________",reflectLine:"Reflection: ________________________________________",verseLine:"Verse: ",graceBadge:"Grace day",streak:"{n}-day streak",cardsTitle:"People & places collection",locked:"Locked",reset:"Reset progress",resetAsk:"Reset this profile's progress?",yes:"Yes",cancel:"Cancel",back:"Back",stepNext:"Next step",stepBack:"Previous step",version:"v0.6.0 First 90 days · Trilingual · Faster narration"}};
 /* ===== 首30日內容：創世記主線。每格對白為意譯；金句短引標出處 ===== */
 
 Object.assign(UI.zh,{viewMap:"🗺️ 冒險地圖",viewCat:"🏷️ 分類",viewGrid:"▦ 卡片格",searchDay:"搜尋日數／標題／人物／書卷…（中英都得）",all:"全部",ot:"舊約",nt:"新約",byTestament:"約別",byRegion:"地區",byBook:"書卷",byTheme:"主題",byPerson:"人物",byStatus:"狀態",stDone:"已完成",stTodo:"未完成",stSoon:"製作中",todayStation:"今日站點",textRoute:"文字版路線清單（螢幕閱讀器）",regionDays:"第 {a}–{b} 日",regionProg:"完成 {n}/{m}",noResult:"搵唔到符合嘅課程，試下清除篩選。",clearFilter:"清除篩選",futureNote:"呢個分類嘅內容製作中，將分批開放，唔扮有內容。",results:"{n} 課"});
@@ -247,7 +248,7 @@ function save(){localStorage.setItem(KEY,JSON.stringify(S))}
 function toast(msg){const d=document.createElement("div");d.className="toast";d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 function applySettings(){const b=document.body,st=S.settings;b.className=[st.font==="big"?"big":st.font==="xbig"?"xbig":"",st.contrast||sen("big")?"contrast":"",st.dark?"dark":"",st.reduce||sen("calm")?"reduce":"",...P().sen.map(x=>"sen-"+x)].join(" ");
 $("#langZh").className=S.lang==="zh"?"on":"";$("#langCn").className=S.lang==="cn"?"on":"";$("#langEn").className=S.lang==="en"?"on":"";
-$("#modeBtn").textContent=st.adv?"🔬":"🌿";document.documentElement.lang=S.lang==="en"?"en":S.lang==="cn"?"zh-Hans":"zh-Hant";
+$("#modeBtn").textContent=st.adv?"🔬":"🌿";document.body.classList.toggle("proj",!!S.settings.proj);document.documentElement.lang=S.lang==="en"?"en":S.lang==="cn"?"zh-Hans":"zh-Hant";
 $("#appTitle").textContent=S.lang==="en"?"365 Bible Comic Adventure":S.lang==="cn"?"365 圣经漫画大冒险":"365 聖經漫畫大冒險";}
 function setLang(l){S.lang=l;save();render()}
 function toggleMode(){S.settings.adv=!S.settings.adv;save();render()}
@@ -275,7 +276,7 @@ return `<section class="hero"><h1>${S.lang==="en"?"One year, whole Bible, one co
 <p class="muted">🌈 ${t("grace")}</p></div>
 <div class="card"><h2>${t("levels")}</h2>${levelCards()}</div>
 <div class="card"><h2>${S.lang==="en"?"SEN support versions (combine freely)":"SEN 支援版本（可自由組合）"}</h2>${senPicker()}</div>
-<div class="card note"><b>${t("planTitle")}</b><p>${t("planBody")}</p><p class="muted">${t("noAds")} · ${t("version")}</p></div>`}
+${featureCards()}<div class="card note"><b>${t("planTitle")}</b><p>${t("planBody")}</p><p class="muted">${t("noAds")} · ${t("version")}</p></div>`}
 function mapToolbar(){const mv=S.settings.mapView||"map";
 return `<div class="viewseg" role="group" aria-label="Map view">
 <button class="${mv==="map"?"on":""}" onclick="setMapView('map')" aria-pressed="${mv==="map"}">${t("viewMap")}</button>
@@ -393,7 +394,7 @@ return `<div class="card"><h2>👨‍👩‍👧 ${t("parentTitle")}</h2>
 <button class="btn" onclick="window.print()">🖨️ ${t("worksheet")}</button>
 <button class="btn alt" onclick="if(confirm(t('resetAsk'))){const n=P().name,lv=P().level,sn=P().sen;S.profiles[S.cur]={name:n,level:lv,sen:sn,points:0,done:{},verseOk:0,reflections:{},cards:[],lastDate:'',streak:0,stepSave:null};save();render()}">${t("reset")}</button></div></div>
 <div class="card"><h2>${t("week").replace("{n}",weekSel)}</h2><p>${t("nameLine")}</p>
-${weekDays.map((d,i)=>`<p><b>${t("day").replace("{n}",(weekSel-1)*7+i+1)} ${esc(L(d.t))}</b>（${esc(L(d.r))}）<br>${t("verseLine")}${esc(L(d.v))}（${esc(d.vr)}）<br>${t("reflectLine")}</p>`).join("")}</div>`}
+${weekDays.map((d,i)=>`<p><b>${t("day").replace("{n}",(weekSel-1)*7+i+1)} ${esc(L(d.t))}</b>（${esc(L(d.r))}）<br>${t("verseLine")}${esc(L(d.v))}（${esc(d.vr)}）<br>${t("reflectLine")}<br>💬 ${T("家庭討論","家庭讨论","Family talk")}：${esc(L(d.rf))}<br>✍️ ${T("抄寫金句","抄写金句","Copy the verse")}：________________________________<br>🙏 ${esc(L(d.pr))}<br>☐ ${esc(L(d.act))}</p>`).join("")}</div>`}
 function addProfile(){const v=$("#newProfile").value.trim();if(!v)return;S.profiles.push({name:v,level:2,sen:[],points:0,done:{},verseOk:0,reflections:{},cards:[],lastDate:"",streak:0,stepSave:null});S.cur=S.profiles.length-1;save();render()}
 function settingsHTML(){const st=S.settings;const sw=(k,label)=>`<div class="switch"><span>${label}</span><input type="checkbox" ${st[k]?"checked":""} onchange="S.settings.${k}=this.checked;save();render()" aria-label="${label}"></div>`;
 return `<div class="card"><h2>⚙️ ${t("settingsTitle")}</h2>
@@ -494,8 +495,8 @@ ${sen("calm")||sen("comfort")?`<div class="row"><button class="btn alt" onclick=
 if(step===0){const panels=panelsFor(d);const reduce=S.settings.reduce||sen("calm");
 body=reduce?`<h3>🎬 ${t("comic")}</h3><p class="muted">${t("comicNote")}</p>${playerControls(panels)}<div class="panels">${panels.map((c,i)=>`<div class="panel" ${i===panel?'style="outline:4px solid var(--warm,#e8873a)"':""}>${sceneSVG(d,i)}${captionsOn()?`<div class="caption"><span class="tag">${t("panel").replace("{n}",i+1)} · ${t("paraphraseTag")}</span><br>${esc(shortCap(c))}</div>`:""}</div>`).join("")}</div>`
 :`<h3>🎬 ${t("comic")}</h3><p class="muted">${t("comicNote")}</p>
-<div class="comic ${auPlaying?"playing":""}">${sceneSVG(d,panel)}${captionsOn()?`<div class="caption" aria-live="polite"><span class="tag">${t("panel").replace("{n}",panel+1)}/${panels.length} · ${t("paraphraseTag")}</span><br>${esc(shortCap(panels[panel]))}</div>`:""}</div>
-${playerControls(panels)}`;
+<div class="comic ${auPlaying?"playing":""}">${sceneSVG2(d,panel)}${captionsOn()?`<div class="caption" aria-live="polite"><span class="tag">${t("panel").replace("{n}",panel+1)}/${panels.length} · ${t("paraphraseTag")}</span><br>${esc(shortCap(panels[panel]))}</div>`:""}</div>
+${playerControls(panels)}${FEATURE_LEVEL>=4?hslPanel():""}`;
 if(sen("cap"))body+=`<p class="note">💬 ${S.lang==="en"?"Captions on for every panel; sound cues are shown visually (🔔➡️👀). Hong Kong Sign Language video is planned later — not available yet.":"每一格都有字幕；聲音提示會用視覺符號顯示（🔔➡️👀）。香港手語影片排後製作，暫時未有，唔扮有。"}</p>`;
 if(sen("big"))body+=`<p class="note">🔊 ${S.lang==="en"?"Audio description:":"音訊描述："}${esc(L(d.t))} — ${esc(panels[panel]||panels[0])}</p>`;
 if(sen("pic"))body+=`<p class="note">👨‍👩‍👧 ${S.lang==="en"?"Co-reading: read together, point at pictures, repeat as often as you like.":"家長陪讀：一齊讀、指住圖、鍾意重複幾多次都得。"}</p><div class="row"><button class="btn alt" onclick="panel=0;render(true)">🔁 ${S.lang==="en"?"Read again":"再讀一次"}</button></div>`;}
@@ -508,9 +509,9 @@ ${lv===3?`<div class="note"><b>🧭 ${t("bgCard")}</b><p>${esc(L(d.bg))}</p><p><
 ${sen("cap")?`<p class="note">💬 ${S.lang==="en"?"All narration has captions above; no audio-only content.":"所有旁白都有上面字幕，無純聲音內容。"}</p>`:""}`;}
 else if(step===2){const v=L(d.v);let first,blank,opts;
 if(S.lang==="en"){const w=v.split(" "),h=Math.ceil(w.length/2);first=w.slice(0,h).join(" ");blank=w.slice(h).join(" ");
-opts=[blank,L(DAYS[(dayIdx+1)%30].v).split(" ").slice(3).join(" "),L(DAYS[(dayIdx+2)%30].v).split(" ").slice(3).join(" ")];}
+opts=[blank,L(DAYS[(dayIdx+1)%DAYS.length].v).split(" ").slice(3).join(" "),L(DAYS[(dayIdx+2)%DAYS.length].v).split(" ").slice(3).join(" ")];}
 else{const h=Math.ceil(v.length/2);first=v.slice(0,h);blank=v.slice(h);
-opts=[blank,L(DAYS[(dayIdx+1)%30].v).slice(4),L(DAYS[(dayIdx+2)%30].v).slice(4)];}
+opts=[blank,L(DAYS[(dayIdx+1)%DAYS.length].v).slice(4),L(DAYS[(dayIdx+2)%DAYS.length].v).slice(4)];}
 const order=[0,1,2].sort((a,b)=>((dayIdx*7+a*3)%5)-((dayIdx*7+b*3)%5));
 body=`<h3>⭐ ${t("verse")}</h3><div class="verse">${esc(v)}<br><small>${esc(d.vr)}</small></div>
 <div class="row"><button class="btn" onclick="playVerse()">${t("listen")}</button></div>
@@ -521,7 +522,7 @@ ${fillPick!==null?`<p class="feedback">${fillPick===0?t("right"):t("wrong")+" �
 else if(step===3){const q=d.q;body=`<h3>🎯 ${lv===1?t("quizKids"):t("quiz")}</h3><p style="font-size:1.2rem"><b>${esc(L(q[0]))}</b></p>
 <div class="opts">${q[1].map((o,i)=>`<button class="opt ${quizPick===i?(i===q[2]?"right":"wrong"):""}" onclick="pickQuiz(${i})">${sen("pic")?["🟢","🔵","🟠"][i]+" ":""}${esc(L(o))}</button>`).join("")}</div>
 ${quizPick!==null?`<p class="feedback">${quizPick===q[2]?t("right"):t("wrong")+(sen("pic")?" 💡 "+esc(L(q[1][q[2]])):"")}</p>`:""}
-${lv===3?`<div class="note"><b>${t("think")}：</b>${esc(L(d.th))}</div>`:""}`;}
+${FEATURE_LEVEL>=4?`<div class="row"><button class="btn alt" onclick="voiceAnswer()">🎤 ${T("語音答題","语音答题","Voice answer")}</button></div>${voiceMsg?`<p class="note" role="status">${esc(voiceMsg)}</p>`:""}`:""}${lv===3?`<div class="note"><b>${t("think")}：</b>${esc(L(d.th))}</div>`:""}`;}
 else if(step===4){const saved=P().reflections[dayIdx+1]||"";
 body=`<h3>💭 ${t("reflect")}</h3><p style="font-size:1.15rem">${esc(L(d.rf))}</p>
 ${sen("pic")?`<div class="aac">${[["😊",S.lang==="en"?"Happy":"開心"],["🙏",S.lang==="en"?"Thank You":"多謝神"],["💛",S.lang==="en"?"I love":"我愛"],["😢",S.lang==="en"?"Sad":"唔開心"],["🤲",S.lang==="en"?"Please help":"求幫助"],["⭐",S.lang==="en"?"I will try":"我會試"]].map(x=>`<button onclick="aacPick('${x[0]} ${x[1]}')"><span class="ic">${x[0]}</span>${x[1]}</button>`).join("")}</div>
@@ -540,7 +541,7 @@ body=`<div style="text-align:center"><div style="font-size:4rem">🎉</div><h3>$
 <p class="verse">${esc(L(d.v))}<br><small>${esc(d.vr)}</small></p>
 <p><span class="badge">⭐ ${already&&!earnedNow?(S.lang==="en"?"Already completed — points kept, no double counting":"已完成過，分數保留，唔重複計分"):t("earned").replace("{n}",earnedNow)}</span></p>
 <p>${t("total").replace("{n}",P().points)} · ${t("unlock")}：${d.icon} ${esc(L(d.ch))}</p>
-<div class="row" style="justify-content:center">${dayIdx<29?`<button class="btn warm" onclick="openDay(${dayIdx+1})">${t("nextDay")} ▶</button>`:`<button class="btn warm" onclick="go('map')">${t("map")}</button>`}
+<div class="row" style="justify-content:center">${dayIdx<DAYS.length-1?`<button class="btn warm" onclick="openDay(${dayIdx+1})">${t("nextDay")} ▶</button>`:`<button class="btn warm" onclick="go('map')">${t("map")}</button>`}
 <button class="btn alt" onclick="go('home')">${t("backHome")}</button></div></div>`;}
 const nav=step<6?`<div class="row" style="margin-top:18px;justify-content:space-between">
 <button class="btn alt" onclick="setStep(${step-1})" ${step===0?"disabled":""}>◀ ${t("stepBack")}</button>
@@ -562,7 +563,7 @@ function toggleStepTimer(){stepTimerOn=!stepTimerOn;stepSecs=0;clearInterval(ste
 if(stepTimerOn)stepInt=setInterval(()=>{stepSecs++;if(view==="day")render(true)},1000);render(true)}
 function finishDay(){const d=DAYS[dayIdx];const first=!P().done[dayIdx+1];
 if(first){let pts=[10,20,30][P().level-1]+(fillPick===0?5:0);earnedNow+=pts;P().points+=pts;
-P().done[dayIdx+1]={pts,level:P().level};if(fillPick===0)P().verseOk++;
+P().done[dayIdx+1]={pts,level:P().level};if(fillPick===0)P().verseOk++;scheduleVerse(dayIdx+1,fillPick===0);sfx("good");
 if(!P().cards.includes(dayIdx+1))P().cards.push(dayIdx+1);
 const today=new Date().toDateString();if(P().lastDate!==today){const y=new Date(Date.now()-864e5).toDateString();
 P().streak=P().lastDate===y?P().streak+1:1;P().lastDate=today}}
@@ -570,8 +571,200 @@ P().stepSave=null;save();step=6;render(true);window.scrollTo(0,0)}
 function bottomNav(){const items=[["home","🏠",t("today")],["map","🗺️",t("map")],["cards","🎴",t("cards")],["parent","👨‍👩‍👧",t("parent")],["settings","⚙️",t("settings")]];
 $("#bottomNav").innerHTML=items.map(x=>`<button class="${view===x[0]?"on":""}" onclick="go('${x[0]}')" aria-label="${x[2]}"><span class="ic">${x[1]}</span>${x[2]}</button>`).join("")}
 function render(keepScroll){applySettings();bottomNav();
-$("#app").innerHTML=view==="home"?homeHTML():view==="map"?mapHTML():view==="cards"?cardsHTML():view==="parent"?parentHTML():view==="settings"?settingsHTML():dayHTML();
+$("#app").innerHTML=view==="home"?homeHTML():view==="map"?mapHTML():view==="cards"?cardsHTML2():view==="parent"?parentHTML():view==="settings"?settingsHTML():view==="review"?reviewHTML():view==="guardian"?guardianHTML():view==="weekly"?weeklyHTML():dayHTML();
 if(!keepScroll&&view!=="day")window.scrollTo(0,0)}
+const FEATURE_LEVEL=1;
+/* ===== 改善清單功能模組（FEATURE_LEVEL 分批啟用） ===== */
+const T=(zh,cn,en)=>S.lang==="en"?en:S.lang==="cn"?cn:zh;
+function ensureProfile(){const p=P();if(!p.verseMastery)p.verseMastery={};if(!p.guardian)p.guardian={};if(!p.startDate)p.startDate=new Date().toISOString().slice(0,10);return p}
+const INTERVALS=[1,3,7,21];
+function scheduleVerse(day,ok){const p=ensureProfile();const cur=p.verseMastery[day]||{stage:0,due:0,ok:0};
+if(ok){cur.ok++;cur.stage=Math.min(INTERVALS.length,cur.stage+1)}else{cur.stage=Math.max(1,cur.stage)}
+const days=INTERVALS[Math.min(cur.stage,INTERVALS.length)-1]||1;
+cur.due=Date.now()+days*86400000;cur.interval=days;p.verseMastery[day]=cur;save()}
+function dueVerses(){const p=ensureProfile();const now=Date.now();
+return Object.keys(p.verseMastery).map(Number).filter(d=>p.verseMastery[d].due<=now&&DAYS[d-1]).sort((a,b)=>a-b)}
+let reviewDay=null,reviewPick=null;
+function verseOpts(idx){const v=L(DAYS[idx].v);let first,blank,opts;
+if(S.lang==="en"){const w=v.split(" "),h=Math.ceil(w.length/2);first=w.slice(0,h).join(" ");blank=w.slice(h).join(" ");
+opts=[blank,L(DAYS[(idx+1)%DAYS.length].v).split(" ").slice(3).join(" "),L(DAYS[(idx+2)%DAYS.length].v).split(" ").slice(3).join(" ")]}
+else{const h=Math.ceil(v.length/2);first=v.slice(0,h);blank=v.slice(h);
+opts=[blank,L(DAYS[(idx+1)%DAYS.length].v).slice(4),L(DAYS[(idx+2)%DAYS.length].v).slice(4)]}
+const order=[0,1,2].sort((a,b)=>((idx*7+a*3)%5)-((idx*7+b*3)%5));return{first,opts,order}}
+function reviewHTML(){const due=dueVerses();const p=ensureProfile();
+if(reviewDay===null||!DAYS[reviewDay-1]){return `<div class="card"><h2>⭐ ${T("金句重溫站","金句重温站","Verse Review Station")}</h2>
+<p class="muted">${T("按 1／3／7／21 日間隔重溫，記得牢牢。答錯唔扣分，提示會幫你。","按 1／3／7／21 日间隔重温，记得牢牢。答错不扣分，提示会帮你。","Review after 1 / 3 / 7 / 21 days to remember well. Wrong answers lose nothing — hints help you.")}</p>
+${due.length?due.map(d=>`<button class="lesson" onclick="reviewDay=${d};reviewPick=null;render(true)"><span class="ic">⭐</span><span><b>${t("day").replace("{n}",d)}：${esc(L(DAYS[d-1].t))}</b><br><span class="muted">${esc(DAYS[d-1].vr)} · ${"★".repeat(p.verseMastery[d].stage)}${"☆".repeat(4-p.verseMastery[d].stage)}</span></span></button>`).join("")
+:`<p>🌈 ${T("今日冇到期金句，好叻！完成新一課就會加入重溫。","今日没有到期金句，很棒！完成新一课就会加入重温。","No verses due today — well done! Finish a new day to add more.")}</p>`}
+<h3>${T("掌握度","掌握度","Mastery")}</h3>${Object.keys(p.verseMastery).length?Object.keys(p.verseMastery).map(Number).sort((a,b)=>a-b).map(d=>`<p>${t("day").replace("{n}",d)} ${"★".repeat(p.verseMastery[d].stage)}${"☆".repeat(4-p.verseMastery[d].stage)} <span class="muted">${esc(DAYS[d-1]?DAYS[d-1].vr:"")}</span></p>`).join(""):`<p class="muted">${T("未有紀錄","未有记录","No records yet")}</p>`}
+<button class="btn alt" onclick="go('home')">← ${t("backHome")}</button></div>`}
+const idx=reviewDay-1,d=DAYS[idx],vo=verseOpts(idx);
+return `<div class="card"><h2>⭐ ${t("day").replace("{n}",reviewDay)}：${esc(L(d.t))}</h2>
+<p class="verse">${esc(vo.first)} ＿＿＿＿<br><small>${esc(d.vr)}</small></p>
+<div class="opts">${vo.order.map(i=>`<button class="opt ${reviewPick===i?(i===0?"right":"wrong"):""}" onclick="pickReview(${i})">${esc(vo.opts[i])}</button>`).join("")}</div>
+${reviewPick!==null?`<p class="feedback">${reviewPick===0?t("right"):t("wrong")+" 💡 "+esc(L(d.v))}</p>
+<button class="btn warm" onclick="reviewDay=null;reviewPick=null;render(true)">${T("下一句／返清單","下一句／返清单","Next / back to list")} ▶</button>`:""}
+<div class="row"><button class="btn alt" onclick="reviewDay=null;render(true)">← ${T("清單","清单","List")}</button></div></div>`}
+function pickReview(i){reviewPick=i;if(i===0){scheduleVerse(reviewDay,true);P().points+=2;sfx("good")}else{scheduleVerse(reviewDay,false)}save();render(true)}
+/* 每週智慧守護者 */
+let guardWeek=null,guardIdx=0,guardPick=null,guardScore=0;
+function guardianHTML(){const p=ensureProfile();const maxWeek=Math.ceil(DAYS.length/7);
+if(guardWeek===null){return `<div class="card"><h2>🦉 ${T("每週智慧守護者","每周智慧守护者","Weekly Wisdom Guardian")}</h2>
+<p class="muted">${T("溫和問答，答錯有提示唔扣分，慢慢嚟。","温和问答，答错有提示不扣分，慢慢来。","Gentle questions — hints if wrong, no points lost, take your time.")}</p>
+${Array.from({length:maxWeek},(_,k)=>k+1).map(w=>{const done=DAYS.slice((w-1)*7,w*7).filter((d,i)=>p.done[(w-1)*7+i+1]).length;
+return `<button class="lesson" onclick="startGuardian(${w})"><span class="ic">🦉</span><span><b>${T("第","第","Week ")}${w}${T("週","周","")}</b> ${p.guardian[w]?"🏅":""}<br><span class="muted">${T("已完成","已完成","Done")} ${done}/7</span></span></button>`}).join("")}
+<button class="btn alt" onclick="go('home')">← ${t("backHome")}</button></div>`}
+const days=DAYS.slice((guardWeek-1)*7,guardWeek*7);
+if(guardIdx>=days.length){const p2=ensureProfile();if(!p2.guardian[guardWeek]){p2.guardian[guardWeek]=guardScore;p2.points+=10;save()}
+return `<div class="card" style="text-align:center"><div style="font-size:4rem">🦉🏅</div><h2>${T("守護者挑戰完成！","守护者挑战完成！","Guardian challenge complete!")}</h2>
+<p>${T("你好叻，答啱","你很棒，答对","Well done — you answered")} ${guardScore}/${days.length} ${T("題，得到智慧徽章。","题，得到智慧徽章。","correctly and earned the Wisdom badge.")}</p>
+<button class="btn warm" onclick="guardWeek=null;render(true)">${T("揀另一週","选另一周","Choose another week")}</button>
+<button class="btn alt" onclick="go('home')">${t("backHome")}</button></div>`}
+const d=days[guardIdx],q=d.q;
+return `<div class="card"><h2>🦉 ${T("第","第","Week ")}${guardWeek}${T("週","周","")} · ${guardIdx+1}/${days.length}</h2>
+<p class="muted">${t("day").replace("{n}",(guardWeek-1)*7+guardIdx+1)}：${esc(L(d.t))}</p>
+<p style="font-size:1.2rem"><b>${esc(L(q[0]))}</b></p>
+<div class="opts">${q[1].map((o,i)=>`<button class="opt ${guardPick===i?(i===q[2]?"right":"wrong"):""}" onclick="pickGuardian(${i})">${esc(L(o))}</button>`).join("")}</div>
+${guardPick!==null?`<p class="feedback">${guardPick===q[2]?t("right"):t("wrong")+" 💡 "+esc(L(q[1][q[2]]))}</p>
+<button class="btn warm" onclick="guardIdx++;guardPick=null;render(true)">${t("stepNext")} ▶</button>`:""}
+<div class="row"><button class="btn alt" onclick="guardWeek=null;render(true)">← ${T("週次清單","周次清单","Weeks")}</button></div></div>`}
+function startGuardian(w){guardWeek=w;guardIdx=0;guardPick=null;guardScore=0;view="guardian";render();window.scrollTo(0,0)}
+function pickGuardian(i){if(guardPick!==null)return;guardPick=i;const q=DAYS[(guardWeek-1)*7+guardIdx].q;
+if(i===q[2]){guardScore++;sfx("good")}render(true)}
+/* 恩典補讀智能重排 */
+function gracePlan(){const p=ensureProfile();const start=new Date(p.startDate+"T00:00:00");
+const elapsed=Math.max(0,Math.floor((Date.now()-start.getTime())/86400000));
+const target=Math.min(DAYS.length,elapsed+1);const done=doneCount();const behind=Math.max(0,target-done);
+const perDay=behind===0?1:behind<=7?1:behind<=21?2:3;
+return{elapsed,target,done,behind,perDay,next:nextDay()}}
+function graceCard(){const g=gracePlan();
+return `<div class="card"><h2>🌈 ${T("恩典補讀計劃","恩典补读计划","Grace Catch-up Plan")}</h2>
+<p>${g.behind===0?T("你跟得上進度，好叻！今日完成一課就得。","你跟得上进度，很棒！今日完成一课就好。","You are on track — well done! One lesson today is enough.")
+:T(`唔緊要，唔扣分唔清零。建議每日做 ${g.perDay} 課，慢慢追返，休息都得。`,`不要紧，不扣分不清零。建议每日做 ${g.perDay} 课，慢慢追回，休息也可以。`,`It's okay — no points lost, never reset. Try ${g.perDay} lesson(s) a day and catch up gently. Rest is fine too.`)}</p>
+<p class="muted">${T("已完成","已完成","Done")} ${g.done} · ${T("下一課","下一课","Next")} ${t("day").replace("{n}",g.next+1)}：${esc(L(DAYS[g.next].t))}</p>
+<button class="btn warm" onclick="openDay(${g.next})">${T("開始下一課","开始下一课","Start next lesson")} ▶</button></div>`}
+/* 人物卡進化 */
+function cardRarity(i){return i%10===9?["🌟","傳奇","传奇","Legendary"]:i%5===4?["💎","稀有","稀有","Rare"]:["🌱","普通","普通","Common"]}
+let cardSel=null;
+function cardsHTML2(){const p=P();const regionDone=r=>DAYS.slice(r*30,r*30+30).filter((d,k)=>p.done[r*30+k+1]).length;
+const stage=i=>{const rd=regionDone(regionOf(i+1));return rd>=30?3:rd>=15?2:rd>=1?1:0};
+let html=`<div class="card"><h2>🎴 ${t("cardsTitle")}</h2>
+<p class="muted">${T("完成越多，人物卡進化越高階；稀有度同小傳撳卡睇。","完成越多，人物卡进化越高阶；稀有度和小传点卡看。","The more you finish, the more cards evolve. Tap a card for rarity and its mini-story.")}</p>
+<div class="cards">${DAYS.map((d,i)=>{const got=p.cards.includes(i+1),rar=cardRarity(i),st=stage(i);
+return `<button class="collect ${got?"got":""}" onclick="cardSel=${cardSel===i?"null":i};render(true)" aria-label="${esc(L(d.ch))}">
+<div style="font-size:${2+st*0.35}rem">${got?d.icon:"❔"}</div><b>${got?esc(L(d.ch)):t("locked")}</b><br>
+<span class="muted">${got?rar[0]+" "+T(rar[1],rar[2],rar[3])+" · "+"⭐".repeat(st+1):t("day").replace("{n}",i+1)}</span></button>`}).join("")}</div>`;
+if(cardSel!==null&&p.cards.includes(cardSel+1)){const d=DAYS[cardSel],rar=cardRarity(cardSel);
+html+=`<div class="note"><h3>${d.icon} ${esc(L(d.ch))} ${rar[0]} ${T(rar[1],rar[2],rar[3])}</h3>
+<p><b>${T("地點","地点","Place")}：</b>${esc(L(d.pl))} · <b>${T("出處","出处","Passage")}：</b>${esc(L(d.r))}</p>
+<p>${esc(L(d.bg))}</p><p class="muted">${T("進化階段","进化阶段","Evolution")} ${"⭐".repeat(stage(cardSel)+1)}${"☆".repeat(3-stage(cardSel))}</p></div>`}
+return html+"</div>"}
+/* ===== 第二批：每週動畫、角色一致、音樂音效 ===== */
+let weeklySel=1,weeklyDay=null,weeklyPlaying=false;
+function weeklyHTML(){const maxWeek=Math.min(4,Math.ceil(DAYS.length/7));
+let html=`<div class="card"><h2>🎬 ${T("每週重點動畫","每周重点动画","Weekly Highlight Animation")}</h2>
+<p class="muted">${T("程式內動畫：原創分格畫面＋加快版廣東話／英文旁白逐句同步，約2分鐘重溫一週故事（唔係真人配音影片，誠實標示）。首4週示範。","程式内动画：原创分格画面＋加快版旁白逐句同步，约2分钟重温一周故事（不是真人配音影片，诚实标示）。首4周示范。","In-app animation: original panels with faster Cantonese/English narration synced sentence by sentence, about 2 minutes per week (not a live-action video — honestly labelled). First 4 weeks demo.")}</p>
+<div class="row">${Array.from({length:maxWeek},(_,k)=>k+1).map(w=>`<button class="btn ${weeklySel===w?"warm":"alt"}" onclick="weeklySel=${w};weeklyDay=null;stopPlay();render(true)">${T("第","第","Week ")}${w}${T("週","周","")}</button>`).join("")}</div>`;
+const days=DAYS.slice((weeklySel-1)*7,weeklySel*7);
+if(weeklyDay===null){html+=days.map((d,i)=>`<p>${d.icon} <b>${t("day").replace("{n}",(weeklySel-1)*7+i+1)}：${esc(L(d.t))}</b> <span class="muted">${esc(L(d.r))}</span></p>`).join("")
++`<button class="btn warm" onclick="playWeekly(${(weeklySel-1)*7})">▶ ${T("播放本週動畫","播放本周动画","Play this week's animation")}</button>`}
+else{const d=DAYS[weeklyDay];const panels=d.p.map(p=>L(p));
+html+=`<h3>${t("day").replace("{n}",weeklyDay+1)}：${esc(L(d.t))}</h3>
+<div class="comic">${sceneSVG(d,Math.min(panel,3))}${captionsOn()?`<div class="caption" aria-live="polite">${esc(panels[Math.min(panel,3)])}</div>`:""}</div>
+<div class="row"><button class="btn alt" onclick="stopWeekly()">⏸ ${t("pause")}</button>
+<button class="btn alt" onclick="playWeekly(${weeklyDay})">▶ ${t("play")}</button>
+<button class="btn alt" onclick="weeklyDay=null;stopPlay();render(true)">← ${T("週次清單","周次清单","Weeks")}</button></div>`}
+return html+"</div>"}
+function playWeekly(idx){weeklyDay=idx;dayIdx=idx;panel=0;weeklyPlaying=true;view="weekly";render(true);
+playAudioFile(auFile("day"),0.01)}
+function stopWeekly(){weeklyPlaying=false;stopPlay();render(true)}
+AU.addEventListener("ended",()=>{if(weeklyPlaying&&view==="weekly"&&weeklyDay!==null){
+const end=Math.min(weeklySel*7,DAYS.length);
+if(weeklyDay+1<end){playWeekly(weeklyDay+1)}else{weeklyPlaying=false;toast(T("本週動畫完成 🎉","本周动画完成 🎉","Weekly animation complete 🎉"));weeklyDay=null;render(true)}}});
+/* 角色一致性畫風鎖定 */
+const CHAR_STYLE=[["摩西","Moses","#7a4a21","#f2c894","🦯"],["亞倫","Aaron","#274b73","#f2c894","👳"],["米利暗","Miriam","#8e44ad","#f2c894","🎶"],
+["約瑟","Joseph","#c0392b","#f2c894","🌈"],["雅各","Jacob","#5d6d7e","#e8b98a","🐑"],["亞伯拉罕","Abraham","#935116","#e8b98a","⭐"],
+["挪亞","Noah","#21618c","#e8b98a","🚢"],["法老","Pharaoh","#b7950b","#d9a066","👑"],["約書亞","Joshua","#1e8449","#f2c894","🛡️"],
+["巴蘭","Balaam","#6c3483","#e8b98a","🫏"],["耶穌","Jesus","#fdfefe","#f2c894","✝️"]];
+function charStyle(d){const name=d.ch[0]+d.ch[1];
+return CHAR_STYLE.find(c=>name.includes(c[0])||name.includes(c[1]))||null}
+function sceneSVG2(d,i){const base=sceneSVG(d,i);const cs=charStyle(d);if(!cs)return base;
+const overlay=`<g><circle cx="470" cy="215" r="34" fill="${cs[3]}"/><path d="M428 330 q42-95 84 0z" fill="${cs[2]}"/><text x="470" y="150" font-size="44" text-anchor="middle">${cs[4]}</text></g>`;
+return base.replace("</svg>",overlay+"</svg>")}
+/* 背景音樂與音效（原創程式生成，免費） */
+let bgmCtx=null,bgmTimer=null,bgmOn=false;
+function sfx(kind){if(!S.settings.sfx||sen("calm"))return;try{
+const ctx=bgmCtx||(bgmCtx=new (window.AudioContext||window.webkitAudioContext)());
+const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);
+o.frequency.value=kind==="good"?880:660;g.gain.setValueAtTime(0.08,ctx.currentTime);
+g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.35);o.start();o.stop(ctx.currentTime+0.36)}catch(e){}}
+function toggleBgm(){bgmOn=!bgmOn;S.settings.bgm=bgmOn;save();
+if(bgmOn){try{bgmCtx=bgmCtx||new (window.AudioContext||window.webkitAudioContext)();bgmCtx.resume();
+const notes=[523.25,587.33,659.25,783.99,659.25,587.33];let k=0;
+const playNote=()=>{if(!bgmOn)return;const o=bgmCtx.createOscillator(),g=bgmCtx.createGain();
+o.type="sine";o.frequency.value=notes[k++%notes.length];o.connect(g);g.connect(bgmCtx.destination);
+g.gain.setValueAtTime(0.035,bgmCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,bgmCtx.currentTime+1.6);
+o.start();o.stop(bgmCtx.currentTime+1.65)};playNote();bgmTimer=setInterval(playNote,1700)}catch(e){bgmOn=false}}
+else{clearInterval(bgmTimer)}render(true)}
+/* ===== 第三批：投影、家庭學習單、備份 ===== */
+function toggleProj(){S.settings.proj=!S.settings.proj;save();
+document.body.classList.toggle("proj",!!S.settings.proj);
+if(S.settings.proj&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+render(true)}
+function exportBackup(){const p=P();const data={app:"BibleYearQuest",version:1,exported:new Date().toISOString(),
+profile:{level:p.level,sen:p.sen,points:p.points,done:p.done,verseOk:p.verseOk,cards:p.cards,
+verseMastery:p.verseMastery||{},guardian:p.guardian||{},startDate:p.startDate||""}};
+const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bibleyear-quest-backup.json";a.click();
+toast(T("備份已匯出（已剔除反思同姓名等私人資料）","备份已导出（已剔除反思和姓名等私人资料）","Backup exported (reflections and names removed)"))}
+function importBackup(input){const f=input.files[0];if(!f)return;const r=new FileReader();
+r.onload=()=>{try{const data=JSON.parse(r.result);
+if(data.app!=="BibleYearQuest"||!data.profile)throw new Error("bad");
+if(!confirm(T("匯入會覆蓋目前檔案進度，確定？","导入会覆盖目前档案进度，确定？","Import will replace this profile's progress. Continue?")))return;
+const p=P(),q=data.profile;p.level=q.level||2;p.sen=q.sen||[];p.points=q.points||0;p.done=q.done||{};
+p.verseOk=q.verseOk||0;p.cards=q.cards||[];p.verseMastery=q.verseMastery||{};p.guardian=q.guardian||{};
+if(q.startDate)p.startDate=q.startDate;save();render();
+toast(T("匯入完成 🎉","导入完成 🎉","Import complete 🎉"))}catch(e){toast(T("檔案唔啱，冇匯入。","档案不对，没有导入。","Invalid file — nothing imported."))}};
+r.readAsText(f)}
+/* ===== 第四批：手語預留、語音答題 ===== */
+let voiceMsg="";
+function voiceAnswer(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){voiceMsg=T("呢部裝置／瀏覽器唔支援語音辨識，請用撳掣答題，一樣得。","这部装置／浏览器不支持语音识别，请用点选答题，一样可以。","This device/browser does not support speech recognition — tapping an answer works just as well.");render(true);return}
+try{const rec=new SR();rec.lang=S.lang==="en"?"en-US":"zh-HK";rec.interimResults=false;
+voiceMsg=T("聆聽中…請講出答案","聆听中…请说出答案","Listening… say your answer");render(true);
+rec.onresult=e=>{const said=e.results[0][0].transcript;const q=DAYS[dayIdx].q;
+let best=-1,bestScore=0;q[1].forEach((o,i)=>{const txt=L(o);let score=0;
+[...said].forEach(ch=>{if(txt.includes(ch))score++});if(score>bestScore){bestScore=score;best=i}});
+voiceMsg=T("聽到：","听到：","Heard: ")+said;
+if(best>=0&&bestScore>=2)pickQuiz(best);else render(true)};
+rec.onerror=()=>{voiceMsg=T("聽唔清楚，唔緊要，可以撳掣答。","听不清楚，不要紧，可以点选答。","Could not hear clearly — tapping is fine.");render(true)};
+rec.start()}catch(e){voiceMsg=T("語音辨識用唔到，請撳掣答題。","语音识别用不了，请点选答题。","Speech recognition unavailable — please tap.");render(true)}}
+function hslPanel(){if(!S.settings.hsl)return "";
+return `<div class="note" role="note"><b>🤟 ${T("香港手語小視窗（預留位）","香港手语小视窗（预留位）","Hong Kong Sign Language window (reserved)")}</b>
+<p>${T("真人手語錄影未有，誠實標示排後，唔扮有。現時所有旁白都有字幕，唔會漏內容。","真人手语录影未有，诚实标示排后，不假装有。现时所有旁白都有字幕，不会漏内容。","Real sign-language video is not available yet — honestly labelled as coming later. All narration has captions meanwhile.")}</p>
+<div style="border:3px dashed #999;border-radius:14px;padding:26px;text-align:center;font-size:2rem" aria-label="HSL reserved">🤟<br><small style="font-size:1rem">${T("手語影片製作中","手语影片制作中","Sign video in production")}</small></div></div>`}
+/* 首頁功能入口 */
+function featureCards(){let h="";
+if(FEATURE_LEVEL>=1){const due=dueVerses();
+h+=`<div class="card"><h2>⭐ ${T("堅持小站","坚持小站","Keep-going Station")}</h2>
+<div class="row"><button class="btn warm" onclick="view='review';reviewDay=null;render();window.scrollTo(0,0)">⭐ ${T("金句重溫","金句重温","Verse review")}${due.length?" ("+due.length+")":""}</button>
+<button class="btn" onclick="view='guardian';guardWeek=null;render();window.scrollTo(0,0)">🦉 ${T("智慧守護者","智慧守护者","Wisdom Guardian")}</button></div></div>`+graceCard()}
+if(FEATURE_LEVEL>=2){h+=`<div class="card"><h2>🎬 ${T("每週動畫與聲音","每周动画与声音","Weekly animation & sound")}</h2>
+<div class="row"><button class="btn warm" onclick="view='weekly';render();window.scrollTo(0,0)">🎬 ${T("每週重點動畫","每周重点动画","Weekly animation")}</button>
+<button class="btn alt" onclick="toggleBgm()" aria-pressed="${bgmOn}">${bgmOn?"🔊":"🔇"} ${T("背景音樂","背景音乐","Background music")}</button>
+<button class="btn alt" onclick="S.settings.sfx=!S.settings.sfx;save();render(true)" aria-pressed="${!!S.settings.sfx}">${S.settings.sfx?"🔔":"🔕"} ${T("音效","音效","Sound effects")}</button></div>
+<p class="muted">${T("音樂音效係原創程式生成，免費使用；安靜專注版預設關閉。角色外貌服裝跨日鎖定一致。","音乐音效是原创程式生成，免费使用；安静专注版预设关闭。角色外貌服装跨日锁定一致。","Music and effects are original, generated in-app, free to use; off by default in Calm Focus. Character looks stay consistent across days.")}</p></div>`}
+if(FEATURE_LEVEL>=3){h+=`<div class="card"><h2>🏫 ${T("家長／主日學","家长／主日学","Parents / Sunday school")}</h2>
+<div class="row"><button class="btn" onclick="toggleProj()" aria-pressed="${!!S.settings.proj}">🖥️ ${T("課堂投影模式","课堂投影模式","Classroom projection")}</button>
+<button class="btn alt" onclick="go('parent')">🖨️ ${T("每週家庭學習單","每周家庭学习单","Weekly family worksheet")}</button></div>
+<div class="row"><button class="btn alt" onclick="exportBackup()">💾 ${T("匯出進度備份","导出进度备份","Export progress backup")}</button>
+<label class="btn alt" style="cursor:pointer">📥 ${T("匯入備份","导入备份","Import backup")}<input type="file" accept=".json,application/json" hidden onchange="importBackup(this)"></label></div>
+<p class="muted">${T("備份已剔除反思內容同姓名，只保留進度。","备份已剔除反思内容和姓名，只保留进度。","Backups exclude reflections and names — progress only.")}</p></div>`}
+if(FEATURE_LEVEL>=4){h+=`<div class="card"><h2>♿ ${T("無障礙加強","无障碍加强","Accessibility extras")}</h2>
+<div class="row"><button class="btn alt" onclick="S.settings.hsl=!S.settings.hsl;save();render(true)" aria-pressed="${!!S.settings.hsl}">🤟 ${T("手語小視窗","手语小视窗","Sign-language window")}</button></div>
+<p class="muted">${T("手語真人錄影排後誠實標示；任務步驟可用廣東話語音答題（裝置支援先有）。","手语真人录影排后诚实标示；任务步骤可用广东话语音答题（装置支援才有）。","Sign video honestly marked as later; quiz steps support Cantonese voice answers where the device allows.")}</p></div>`}
+return h}
+
 /* 自我測試模式 ?selftest=1 */
 if(new URLSearchParams(location.search).get("selftest")){window.addEventListener("load",()=>{const out=[];
 out.push("days="+DAYS.length);out.push("books="+BOOKS.length+"/"+BOOKS_EN.length);out.push("sen="+SEN.length);
